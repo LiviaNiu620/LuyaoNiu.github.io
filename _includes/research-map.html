@@ -1,0 +1,7 @@
+{% assign map = site.data.places %}
+<div class="research-map" role="group" aria-label="Places where I have studied, worked, and given talks">
+  <svg viewBox="0 0 {{ map.w }} {{ map.h }}" aria-hidden="true" focusable="false"><path class="map-land" d="{{ map.dots }}"/></svg>
+  {% for place in map.items %}<button type="button" class="map-pin is-{{ place.kind }}" style="left:{{ place.x }}%;top:{{ place.y }}%" aria-label="{{ place.city }}: {{ place.lines | join: '; ' }}" data-umami-event="map-pin" data-umami-event-city="{{ place.city }}"><span class="map-dot" aria-hidden="true"></span><span class="map-tip{% if place.x > 70 %} is-left{% endif %}{% if place.y < 45 %} is-below{% endif %}" aria-hidden="true"><strong>{{ place.city }}</strong>{% for line in place.lines %}<span>{{ line }}</span>{% endfor %}</span></button>{% endfor %}
+</div>
+<ul class="map-list">{% for place in map.items %}<li class="is-{{ place.kind }}"><strong>{{ place.city }}</strong> {{ place.lines | first }}</li>{% endfor %}</ul>
+<p class="map-legend"><span class="legend-study">Study &amp; work</span><span class="legend-talk">Talks</span></p>

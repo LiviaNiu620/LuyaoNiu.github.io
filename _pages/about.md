@@ -66,5 +66,10 @@ redirect_from:
   <ul class="plain-list">{% assign honors = cv.awards | first %}{% for item in honors.items limit: 4 %}<li><span lang="en">{{ item.en }}</span><span lang="zh">{{ item.zh }}</span></li>{% endfor %}</ul>
  </section>
 
+<section class="home-section" id="places" aria-labelledby="places-title">
+  <div class="home-section-head"><h2 id="places-title"><span lang="en">Places</span><span lang="zh">足迹</span></h2></div>
+  {% include research-map.html %}
+</section>
+
 </div>
 </div>
