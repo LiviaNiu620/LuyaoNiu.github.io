@@ -552,3 +552,60 @@ body { font-size: 16px; line-height: 1.65; }
   .map-list strong { color: var(--ink); font-weight: 600; }
 }
 .map-tip.is-below { bottom: auto; top: calc(100% + 6px); }
+/* map arcs: drawn once when the map scrolls into view */
+.map-arc { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-opacity: .55; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
+.research-map.is-drawn .map-arc { animation: map-draw .9s ease-out forwards; animation-delay: calc(var(--i) * .45s); }
+@keyframes map-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .map-arc { stroke-dashoffset: 0; } .research-map.is-drawn .map-arc { animation: none; } }
+#places .research-map { margin-top: 10px; }
+
+/* ---- Homepage sidebar: larger photo, name, facts, icons, interests ---- */
+.home-layout { grid-template-columns: 290px minmax(0, 1fr); gap: 52px; }
+.profile-photo { width: 220px; height: 220px; margin-bottom: 16px; border-radius: 16px; }
+.profile-name { font-size: 31px; }
+.profile-role { font-size: 17.5px; margin-top: 6px; }
+.profile-facts { margin-top: 10px; }
+.profile-facts li { font-size: 15.5px; line-height: 1.6; }
+.profile-facts .icon { width: 17px; height: 17px; }
+.profile-links { gap: 4px; margin-top: 14px; }
+.profile-links a { width: 42px; height: 42px; }
+.profile-links .icon { width: 23px; height: 23px; }
+.profile-interests { margin-top: 20px; padding: 16px 18px; }
+.profile-interests h2 { font-size: 17px; margin-bottom: 8px; }
+.profile-interests li { font-size: 15.5px; line-height: 1.5; padding: 3px 0; }
+@media (max-width: 1100px) {
+  .home-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 40px; }
+  .profile-photo { width: 190px; height: 190px; }
+  .profile-name { font-size: 28px; }
+}
+@media (max-width: 1000px) {
+  .home-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 32px; }
+  .profile-photo { width: 170px; height: 170px; }
+  .profile-links a { width: 38px; height: 38px; }
+}
+@media (max-width: 760px) {
+  .home-layout { grid-template-columns: 1fr; gap: 24px; }
+  .profile-photo { width: 150px; height: 150px; }
+  .profile-name { font-size: 28px; }
+  .profile-links a { width: auto; height: auto; }
+}
+@media (hover: none) { .profile-links a { width: auto; height: auto; } }
+
+/* ---- Research: compact demo inside each research line ---- */
+.line-demo { margin: 12px 0 6px; padding: 10px 12px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+.line-demo .demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.line-demo .demo-caption { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 520px; }
+.line-demo .demo-toggle { display: inline-flex; flex: none; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+.line-demo .demo-toggle button { padding: 3px 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.line-demo .demo-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .line-demo .demo-toggle button[aria-pressed="true"] { color: #0f141b; }
+.line-demo .demo-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.line-demo .demo-stage { margin: 6px 0 2px; }
+.line-demo canvas { display: block; width: 100%; }
+.line-demo .demo-stats { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 12.5px; color: var(--subtle); }
+.line-demo .demo-stats b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.line-demo[data-mode] .demo-stat b { color: var(--ink); }
+.line-demo[data-mode="selfish"] .is-selfish b, .line-demo[data-mode="coordinated"] .is-coordinated b,
+.line-demo[data-mode="naive"] .is-naive b, .line-demo[data-mode="infer"] .is-infer b,
+.line-demo[data-mode="history"] .is-history b, .line-demo[data-mode="event"] .is-event b { color: var(--accent); }
+@media (max-width: 640px) { .line-demo .demo-head { flex-direction: column; gap: 8px; } }

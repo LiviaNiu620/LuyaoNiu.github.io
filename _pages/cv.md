@@ -49,4 +49,10 @@ redirect_from:
   </ul>
 </section>
 
+
+<section class="cv-block" id="places" aria-labelledby="places-title">
+  <h2 id="places-title">Places</h2>
+  {% include research-map.html %}
+</section>
+
 </div>

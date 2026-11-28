@@ -1,0 +1,12 @@
+{% case include.kind %}
+{% when 'traffic' %}{% assign caption = "Cars from A to B pick one of three roads. Acting on stale information they herd and jam; coordinating spreads the load." %}{% assign m1 = "selfish" %}{% assign l1 = "Each for itself" %}{% assign m2 = "coordinated" %}{% assign l2 = "Coordinated" %}{% assign stat = "Average trip" %}{% assign alt = "Cars choosing among three roads; uncoordinated choices cause a jam, coordinated choices keep traffic flowing." %}
+{% when 'intent' %}{% assign caption = "Two robots that never trained together collect boxes. Ignoring each other they chase the same box; inferring the partner's goal from its motion, they split up." %}{% assign m1 = "naive" %}{% assign l1 = "Ignore partner" %}{% assign m2 = "infer" %}{% assign l2 = "Infer intent" %}{% assign stat = "Team pickups" %}{% assign alt = "Two robots collecting boxes; with intent inference they avoid duplicate trips." %}
+{% when 'forecast' %}{% assign caption = "Forecasting traffic speed. A model that reads event reports (orange markers) sees the slowdown coming; history alone misses it." %}{% assign m1 = "history" %}{% assign l1 = "History only" %}{% assign m2 = "event" %}{% assign l2 = "Event-aware" %}{% assign stat = "Forecast error" %}{% assign alt = "A traffic speed forecast; the event-aware forecast anticipates slowdowns after event reports." %}
+{% endcase %}
+<figure class="line-demo" data-line-demo="{{ include.kind }}">
+  <div class="demo-head"><p class="demo-caption">{{ caption }}</p>
+    <div class="demo-toggle" role="group" aria-label="Compare two behaviors"><button type="button" data-mode="{{ m1 }}" aria-pressed="true" data-umami-event="demo-mode" data-umami-event-mode="{{ include.kind }}-{{ m1 }}">{{ l1 }}</button><button type="button" data-mode="{{ m2 }}" aria-pressed="false" data-umami-event="demo-mode" data-umami-event-mode="{{ include.kind }}-{{ m2 }}">{{ l2 }}</button></div>
+  </div>
+  <div class="demo-stage"><canvas role="img" aria-label="{{ alt }}"></canvas></div>
+  <figcaption class="demo-stats"><span>{{ stat }}</span><span class="demo-stat is-{{ m1 }}">{{ l1 }} <b data-stat="{{ m1 }}">—</b></span><span class="demo-stat is-{{ m2 }}">{{ l2 }} <b data-stat="{{ m2 }}">—</b></span></figcaption>
+</figure>

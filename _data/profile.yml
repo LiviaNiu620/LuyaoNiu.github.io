@@ -14,7 +14,7 @@
     "zh": "我关注智能主体如何理解环境、在与其他主体的互动中作出决策，以及这些决策如何共同塑造系统层面的结果。基于此前在时空建模、行为理解与 AI Agent 方面的研究积累，我的兴趣逐步转向多智能体与自主系统。交通与出行系统是我开展这些研究的重要场景。"
   },
   "background": {
-    "en": "Previously, I studied Smart City & Big Data at Peking University, following a B.Sc. in Traffic Engineering at Beijing Jiaotong University.",
+    "en": "Previously, I studied Smart City & Big Data at Peking University, following a B.Eng. in Traffic Engineering at Beijing Jiaotong University.",
     "zh": "此前，我在北京大学学习智慧城市与大数据，本科就读于北京交通大学交通工程专业，辅修金融学。"
   },
   "research": [
@@ -136,7 +136,7 @@
     },
     {
       "date": "2026.05",
-      "en": "Joined <strong>rednote</strong> as an <strong>Agentic AI Engineering Intern</strong>.",
+      "en": "Joined <strong>rednote</strong> as an <strong>Agent R&D Intern</strong>.",
       "zh": "加入小红书上海数据分析部，担任 Agentic AI Engineering 实习生。",
       "url": "/cv/#xiaohongshu"
     },
@@ -164,8 +164,8 @@
       "short": "USC",
       "en": "University of Southern California",
       "zh": "南加州大学",
-      "degree_en": "PhD · Transportation Systems Engineering",
-      "degree_zh": "在读博士 · 交通系统工程",
+      "degree_en": "PhD · Intelligent Transportation Systems",
+      "degree_zh": "在读博士 · 智能交通系统",
       "date": "2026.08–present"
     },
     {
