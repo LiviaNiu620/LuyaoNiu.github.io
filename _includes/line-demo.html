@@ -1,12 +1,28 @@
 {% case include.kind %}
-{% when 'traffic' %}{% assign caption = "Cars from A to B pick one of three roads. Acting on stale information they herd and jam; coordinating spreads the load." %}{% assign m1 = "selfish" %}{% assign l1 = "Each for itself" %}{% assign m2 = "coordinated" %}{% assign l2 = "Coordinated" %}{% assign stat = "Average trip" %}{% assign alt = "Cars choosing among three roads; uncoordinated choices cause a jam, coordinated choices keep traffic flowing." %}
-{% when 'intent' %}{% assign caption = "Two robots that never trained together collect boxes. Ignoring each other they chase the same box; inferring the partner's goal from its motion, they split up." %}{% assign m1 = "naive" %}{% assign l1 = "Ignore partner" %}{% assign m2 = "infer" %}{% assign l2 = "Infer intent" %}{% assign stat = "Team pickups" %}{% assign alt = "Two robots collecting boxes; with intent inference they avoid duplicate trips." %}
-{% when 'forecast' %}{% assign caption = "Forecasting traffic speed. A model that reads event reports (orange markers) sees the slowdown coming; history alone misses it." %}{% assign m1 = "history" %}{% assign l1 = "History only" %}{% assign m2 = "event" %}{% assign l2 = "Event-aware" %}{% assign stat = "Forecast error" %}{% assign alt = "A traffic speed forecast; the event-aware forecast anticipates slowdowns after event reports." %}
-{% endcase %}
-<figure class="line-demo" data-line-demo="{{ include.kind }}">
-  <div class="demo-head"><p class="demo-caption">{{ caption }}</p>
-    <div class="demo-toggle" role="group" aria-label="Compare two behaviors"><button type="button" data-mode="{{ m1 }}" aria-pressed="true" data-umami-event="demo-mode" data-umami-event-mode="{{ include.kind }}-{{ m1 }}">{{ l1 }}</button><button type="button" data-mode="{{ m2 }}" aria-pressed="false" data-umami-event="demo-mode" data-umami-event-mode="{{ include.kind }}-{{ m2 }}">{{ l2 }}</button></div>
+{% when 'traffic' %}
+<figure class="line-demo" data-line-demo="traffic" aria-label="Animation: the same cars on the same three roads, choosing alone versus coordinated">
+  <figcaption class="demo-caption"><b>Same cars, same three roads.</b> Each car picks a road from A to B.</figcaption>
+  <div class="demo-panels">
+    <div class="demo-panel is-bad" data-mode="selfish"><div class="panel-head"><span class="panel-title">Each car for itself</span><span class="panel-stat">avg. trip <b data-stat="selfish">—</b></span></div><div class="panel-canvas"><canvas role="img" aria-label="Cars acting on stale information pile onto one road, which turns red."></canvas></div><p class="panel-note">Everyone takes the road that looked free a moment ago, so it jams.</p></div>
+    <div class="demo-panel is-good" data-mode="coordinated"><div class="panel-head"><span class="panel-title">Coordinated</span><span class="panel-stat">avg. trip <b data-stat="coordinated">—</b></span></div><div class="panel-canvas"><canvas role="img" aria-label="Coordinated cars spread across all three roads, which stay green."></canvas></div><p class="panel-note">Cars share where others are going and spread out.</p></div>
   </div>
-  <div class="demo-stage"><canvas role="img" aria-label="{{ alt }}"></canvas></div>
-  <figcaption class="demo-stats"><span>{{ stat }}</span><span class="demo-stat is-{{ m1 }}">{{ l1 }} <b data-stat="{{ m1 }}">—</b></span><span class="demo-stat is-{{ m2 }}">{{ l2 }} <b data-stat="{{ m2 }}">—</b></span></figcaption>
+  <p class="demo-legend"><span class="lg lg-free">free flow</span><span class="lg lg-slow">slow</span><span class="lg lg-jam">jammed</span></p>
 </figure>
+{% when 'intent' %}
+<figure class="line-demo" data-line-demo="intent" aria-label="Animation: two robots collecting boxes, ignoring each other versus reading each other's intent">
+  <figcaption class="demo-caption"><b>Two robots that never trained together</b> collect boxes in the same room.</figcaption>
+  <div class="demo-panels">
+    <div class="demo-panel is-bad" data-mode="naive"><div class="panel-head"><span class="panel-title">Ignoring each other</span><span class="panel-stat">team <b data-stat="naive">—</b></span></div><div class="panel-canvas"><canvas role="img" aria-label="Both robots head for the same box and one trip is wasted."></canvas></div><p class="panel-note">Both chase the nearest box; one trip is wasted.</p></div>
+    <div class="demo-panel is-good" data-mode="infer"><div class="panel-head"><span class="panel-title">Reading intent</span><span class="panel-stat">team <b data-stat="infer">—</b></span></div><div class="panel-canvas"><canvas role="img" aria-label="Robot A infers which box B is heading to and picks a different one."></canvas></div><p class="panel-note">A guesses B's goal from how B moves (ring) and goes elsewhere.</p></div>
+  </div>
+  <p class="demo-legend"><span class="lg lg-a">A · our agent</span><span class="lg lg-b">B · unfamiliar partner</span><span class="lg lg-ring">A's guess of B's goal</span></p>
+</figure>
+{% when 'forecast' %}
+<figure class="line-demo" data-line-demo="forecast" aria-label="Animation: traffic speed forecast with and without incident reports">
+  <figcaption class="demo-caption"><b>Forecasting traffic speed.</b> An incident is reported a little before the slowdown arrives.</figcaption>
+  <div class="demo-panels is-single">
+    <div class="demo-panel" data-mode="both"><div class="panel-head"><span class="panel-title">Forecast error</span><span class="panel-stat"><span class="stat-hist">history only <b data-stat="history">—</b></span><span class="stat-event">reads reports <b data-stat="event">—</b></span></span></div><div class="panel-canvas"><canvas role="img" aria-label="After an incident report, the report-aware forecast dips with the real slowdown while the history-only forecast misses it."></canvas></div></div>
+  </div>
+  <p class="demo-legend"><span class="lg lg-speed">observed speed</span><span class="lg lg-hist">history-only forecast</span><span class="lg lg-event">forecast that reads incident reports</span><span class="lg lg-truth">what actually happened</span></p>
+</figure>
+{% endcase %}

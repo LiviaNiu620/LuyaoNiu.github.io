@@ -1,32 +1,37 @@
-/* Three small animations on the Research page, one per research line.
-   traffic  (Collective):  cars herd onto one road with stale information; coordination spreads the load.
-   intent   (Interaction): two robots that never trained together; inferring the partner's goal avoids duplicate trips.
-   forecast (Individual):  a forecaster that reads event reports anticipates slowdowns that history alone misses. */
+/* Three small explainer animations on the Research page, one per research line.
+   Each comparison runs side by side, so the difference is visible without clicking.
+   traffic  (Collective):  same cars, same roads; stale individual choices herd and jam, coordination spreads the load.
+   intent   (Interaction): two robots that never trained together; reading the partner's intent avoids chasing the same box.
+   forecast (Individual):  a forecast that reads incident reports anticipates the slowdown that history alone misses. */
 (function () {
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2;
+  const FONT = '600 11px system-ui, -apple-system, "Segoe UI", sans-serif';
 
   function palette() {
     const cs = getComputedStyle(document.documentElement);
     const dark = document.documentElement.dataset.theme === 'dark';
     const v = function (n, f) { return cs.getPropertyValue(n).trim() || f; };
     return {
-      road: v('--line', '#e5e8ee'), accent: v('--accent', '#1f5fa8'), soft: v('--accent-soft', '#e8f0fa'),
+      dark: dark,
+      road: dark ? '#2a3341' : '#e3e7ee', accent: v('--accent', '#1f5fa8'), soft: v('--accent-soft', '#e8f0fa'),
       ink: v('--ink', '#1a1f2b'), muted: v('--muted', '#4a5363'), subtle: v('--subtle', '#646d7c'), paper: v('--paper', '#ffffff'),
-      jam: dark ? '#f0a65a' : '#d9822b', jamSoft: dark ? 'rgba(240,166,90,.22)' : 'rgba(217,130,43,.16)'
+      free: dark ? '#4fbf86' : '#2f9e62', slow: dark ? '#f0b44f' : '#e09a1f', jam: dark ? '#f07167' : '#d64545',
+      jamSoft: dark ? 'rgba(240,113,103,.18)' : 'rgba(214,69,69,.12)', partner: dark ? '#c9a2f2' : '#8a56c9'
     };
   }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
   /* ---------------- traffic ---------------- */
-  function Traffic() {
-    const P = { rate: 3.6, freeTrip: 4, vmax: 180, cap: 14, pow: 4, minGap: 9, accel: 260, stale: 5, selfishW: 0.15 };
+  function Traffic(mode) {
+    const P = { rate: 3.6, freeTrip: 4, cap: 14, pow: 4, minGap: 8, accel: 260, stale: 5, selfishW: 0.15 };
     let W, H, routes, queues, t, acc, snapshot, snapAt, trips;
-    const self = { P: P, modes: ['selfish', 'coordinated'], mode: 'selfish' };
+    const self = { mode: mode };
     function load(i) { return routes[i].cars.length + queues[i].length; }
     function cost(i, n, w) { return routes[i].L / P.vmax + n * (w || 0.3); }
     function choose() {
       let best = 0;
-      if (self.mode === 'selfish') {
+      if (mode === 'selfish') {
         if (t - snapAt >= P.stale) { snapshot = [0, 1, 2].map(load); snapAt = t; }
         for (let i = 1; i < 3; i++) if (cost(i, snapshot[i], P.selfishW) < cost(best, snapshot[best], P.selfishW)) best = i;
       } else {
@@ -42,13 +47,16 @@
     }
     self.reset = function (w, h) {
       W = w; H = h; t = 0; acc = 0; snapshot = [0, 0, 0]; snapAt = -99; trips = []; queues = [[], [], []];
-      P.minGap = w < 520 ? 6 : 9;
-      const ox = Math.min(64, W * 0.12), dx = W - Math.min(28, W * 0.06), cy = H / 2, spread = H / 2 - 12;
-      routes = [-1, 0, 1].map(function (k) {
-        const cc = cy + k * spread * 2, pts = [], cum = [0];
-        for (let i = 0; i <= 140; i++) {
-          const u = i / 140, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
-          pts.push([a * ox + b * (ox + dx) / 2 + c * dx, a * cy + b * cc + c * cy]);
+      const ox = 26, dx = W - 26, cy = H / 2, top = 16, bot = H - 16, bend = Math.min(46, W * 0.14);
+      routes = [top, cy, bot].map(function (y) {
+        /* leave A, bend to the lane, run straight, bend back into B */
+        const pts = [], cum = [0], N = 120;
+        for (let i = 0; i <= N; i++) {
+          const x = ox + (dx - ox) * i / N; let yy;
+          const l = (x - ox) / bend, r = (dx - x) / bend;
+          const e = function (u) { return u >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * u); };
+          yy = cy + (y - cy) * Math.min(e(l), e(r));
+          pts.push([x, yy]);
           if (i) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
         }
         return { pts: pts, cum: cum, L: cum[cum.length - 1], cars: [], vf: 0 };
@@ -73,110 +81,123 @@
     };
     self.stat = function () { return trips.length < 8 ? null : trips.reduce(function (a, b) { return a + b; }, 0) / trips.length; };
     self.format = function (x) { return x.toFixed(1) + ' s'; };
-    self.clear = function () { trips = []; snapAt = -99; };
     self.draw = function (ctx, C) {
-      ctx.lineCap = 'round';
-      const rad = W < 520 ? 2.3 : 2.8;
-      routes.forEach(function (r, i) {
-        ctx.strokeStyle = r.vf < P.vmax * 0.45 ? C.jamSoft : C.road; ctx.lineWidth = 7; ctx.beginPath();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      routes.forEach(function (r) {
+        const ratio = r.vf / P.vmax, col = ratio > 0.72 ? C.free : ratio > 0.45 ? C.slow : C.jam;
+        ctx.strokeStyle = C.road; ctx.lineWidth = 10; ctx.beginPath();
         r.pts.forEach(function (p, k) { k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke();
-        r.cars.forEach(function (c) { const p = pos(r, c.s); ctx.fillStyle = c.v < P.vmax * 0.45 ? C.jam : C.accent; ctx.beginPath(); ctx.arc(p[0], p[1], rad, 0, TAU); ctx.fill(); });
-        ctx.fillStyle = C.jam;
-        for (let k = 0; k < Math.min(queues[i].length, 6); k++) { ctx.beginPath(); ctx.arc(routes.o[0] - 8 - k * 6.5, routes.o[1] + (i - 1) * 6, rad, 0, TAU); ctx.fill(); }
+        ctx.strokeStyle = col; ctx.globalAlpha = 0.85; ctx.lineWidth = 3.5; ctx.beginPath();
+        r.pts.forEach(function (p, k) { k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke(); ctx.globalAlpha = 1;
       });
-      ctx.fillStyle = C.subtle; ctx.font = '11px system-ui, sans-serif';
-      ctx.textAlign = 'right'; ctx.fillText('A', routes.o[0] - 6, routes.o[1] - 12);
-      ctx.textAlign = 'left'; ctx.fillText('B', routes.d[0] + 6, routes.d[1] + 4);
+      routes.forEach(function (r) {
+        r.cars.forEach(function (c) {
+          const p = pos(r, c.s), q = pos(r, c.s + 1), a = Math.atan2(q[1] - p[1], q[0] - p[0]);
+          ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(a);
+          ctx.fillStyle = C.paper; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; roundRect(ctx, -4, -2.4, 8, 4.8, 1.6); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        });
+      });
+      const waiting = queues.reduce(function (a, q) { return a + q.length; }, 0);
+      [['A', routes.o], ['B', routes.d]].forEach(function (n) {
+        ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(n[1][0], n[1][1], 9, 0, TAU); ctx.fill();
+        ctx.fillStyle = C.paper; ctx.font = FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n[0], n[1][0], n[1][1] + 0.5);
+      });
+      if (waiting > 2) {
+        ctx.fillStyle = C.jam; ctx.font = FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(waiting + ' waiting', routes.o[0] + 13, routes.o[1] - 1);
+      }
+      ctx.textBaseline = 'alphabetic';
     };
     return self;
   }
 
   /* ---------------- intent ---------------- */
-  function Intent() {
-    const P = { speed: 0.16, items: 5, respawn: 0.5, k: 6 };
-    let W, H, t, items, bots, picks, flashes, statStart = 0, pending = [];
-    const self = { P: P, modes: ['naive', 'infer'], mode: 'naive' };
-    function rnd(a, b) { return a + Math.random() * (b - a); }
-    function newItem() { return { x: rnd(16, W - 16), y: rnd(14, H - 14), v: [1, 2, 3][Math.floor(Math.random() * 3)], alive: true }; }
-    function score(b, it) { return it.v / (Math.hypot(it.x - b.x, it.y - b.y) + 30); }
-    function heading(b) { const m = Math.hypot(b.vx, b.vy); return m > 1e-3 ? [b.vx / m, b.vy / m] : null; }
-    function pickFor(b, other) {
-      let best = null, bs = -1;
+  function Intent(mode, seed) {
+    const P = { speed: 0.2, items: 4, respawn: 0.6 };
+    let W, H, t, items, bots, picks, flashes, pending, rng = seed || 7;
+    const self = { mode: mode };
+    function rand() { rng = (rng * 16807) % 2147483647; return rng / 2147483647; }
+    function newItem() { return { x: 18 + rand() * (W - 36), y: 16 + rand() * (H - 32), alive: true }; }
+    function d(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    function predictPartnerGoal(b) {
+      /* intent inference: the box the partner is moving toward most directly */
+      const m = Math.hypot(b.vx, b.vy); if (m < 1e-3) return null;
+      let best = null, bs = 0.9;
+      items.forEach(function (it) { if (!it.alive) return; const dd = d(it, b) || 1, cos = (b.vx * (it.x - b.x) + b.vy * (it.y - b.y)) / (m * dd); if (cos > bs) { bs = cos; best = it; } });
+      return best;
+    }
+    function pick(b, other) {
+      let best = null, bd = Infinity;
+      const avoid = (b.me && mode === 'infer') ? predictPartnerGoal(other) : null;
+      b.guess = avoid;
       items.forEach(function (it) {
         if (!it.alive) return;
-        let s = score(b, it);
-        if (other) {
-          /* infer the partner's goal from its motion: items it is heading toward and is close to */
-          const h = heading(other);
-          if (h) {
-            const dx = it.x - other.x, dy = it.y - other.y, d = Math.hypot(dx, dy) || 1;
-            const cos = (h[0] * dx + h[1] * dy) / d;
-            const likely = cos > 0.92 && d < Math.hypot(it.x - b.x, it.y - b.y) * 1.15;
-            if (likely) s *= 0.08;
-          }
-        }
-        if (s > bs) { bs = s; best = it; }
+        let dd = d(b, it);
+        if (it === avoid && d(other, it) < dd * 1.2) dd *= 6;
+        if (dd < bd) { bd = dd; best = it; }
       });
       return best;
     }
     self.reset = function (w, h) {
-      W = w; H = h; t = 0; picks = []; flashes = []; pending = []; statStart = 0;
+      W = w; H = h; t = 0; picks = []; flashes = []; pending = [];
       items = []; for (let i = 0; i < P.items; i++) items.push(newItem());
-      bots = [{ x: W * 0.4, y: H * 0.4, vx: 0, vy: 0, target: null, me: true }, { x: W * 0.6, y: H * 0.6, vx: 0, vy: 0, target: null, me: false }];
+      bots = [{ x: W * 0.35, y: H * 0.5, vx: 0, vy: 0, target: null, me: true, guess: null }, { x: W * 0.65, y: H * 0.5, vx: 0, vy: 0, target: null, me: false }];
     };
     self.step = function (dt) {
       t += dt;
-      const sp = P.speed * W;
+      const sp = P.speed * Math.max(W, 260);
       bots.forEach(function (b, i) {
         const other = bots[1 - i];
-        if (!b.target || !b.target.alive) {
-          if (b.target && !b.target.alive && b.target.by !== b) flashes.push({ x: b.x, y: b.y, t: t });
-          b.target = pickFor(b, b.me && self.mode === 'infer' ? other : null);
-        } else if (b.me && self.mode === 'infer' && Math.random() < dt * 4) {
-          b.target = pickFor(b, other) || b.target;
-        }
+        if (b.target && !b.target.alive) { flashes = [{ x: b.x, y: b.y, t: t }]; b.target = null; }
+        if (!b.target || (b.me && mode === 'infer' && rand() < dt * 5)) b.target = pick(b, other) || b.target;
         if (!b.target) { b.vx = b.vy = 0; return; }
-        const dx = b.target.x - b.x, dy = b.target.y - b.y, d = Math.hypot(dx, dy);
-        if (d < 4) {
-          b.target.alive = false; b.target.by = b; picks.push(t);
-          const idx = items.indexOf(b.target);
-          setTimeout0(function () { items[idx] = newItem(); });
-          b.target = null; b.vx = b.vy = 0; return;
+        const dx = b.target.x - b.x, dy = b.target.y - b.y, dd = Math.hypot(dx, dy);
+        if (dd < 5) {
+          const it = b.target; it.alive = false; picks.push(t); b.target = null; b.vx = b.vy = 0;
+          pending.push({ at: t + P.respawn, it: it }); return;
         }
-        b.vx = dx / d * sp; b.vy = dy / d * sp;
-        b.x += b.vx * dt; b.y += b.vy * dt;
+        b.vx = dx / dd * sp; b.vy = dy / dd * sp; b.x += b.vx * dt; b.y += b.vy * dt;
       });
-      pending = pending.filter(function (p) { if (t >= p.at) { p.fn(); return false; } return true; });
+      pending = pending.filter(function (p) { if (t >= p.at) { items[items.indexOf(p.it)] = newItem(); return false; } return true; });
       picks = picks.filter(function (x) { return t - x < 30; });
-      flashes = flashes.filter(function (f) { return t - f.t < 0.8; });
+      flashes = flashes.filter(function (f) { return t - f.t < 0.9; });
     };
-    function setTimeout0(fn) { pending.push({ at: t + P.respawn, fn: fn }); }
-    self.stat = function () { const span = Math.min(30, t - statStart); return span < 4 ? null : picks.filter(function (x) { return x >= statStart; }).length / span * 60; };
+    self.stat = function () { const span = Math.min(30, t); return span < 5 ? null : picks.length / span * 60; };
     self.format = function (x) { return Math.round(x) + ' / min'; };
-    self.clear = function () { statStart = t; };
     self.draw = function (ctx, C) {
+      const clash = bots[0].target && bots[0].target === bots[1].target;
       items.forEach(function (it) {
         if (!it.alive) return;
-        const s = 3.5 + it.v * 1.8; ctx.fillStyle = C.soft; ctx.strokeStyle = C.accent; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.rect(it.x - s, it.y - s, s * 2, s * 2); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.fillStyle = C.dark ? '#3a2f22' : '#f3e6cf'; ctx.strokeStyle = C.dark ? '#c99a5b' : '#b5833f'; ctx.lineWidth = 1.3;
+        roundRect(ctx, it.x - 6, it.y - 6, 12, 12, 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(it.x - 6, it.y); ctx.lineTo(it.x + 6, it.y); ctx.stroke();
       });
       bots.forEach(function (b) {
-        if (b.target) {
-          ctx.strokeStyle = b.me ? C.accent : C.subtle; ctx.globalAlpha = 0.35; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.target.x, b.target.y); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-        }
+        if (!b.target) return;
+        ctx.strokeStyle = clash ? C.jam : (b.me ? C.accent : C.partner); ctx.lineWidth = clash ? 1.8 : 1.3; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.target.x, b.target.y); ctx.stroke(); ctx.setLineDash([]);
       });
+      if (clash) {
+        const it = bots[0].target; ctx.fillStyle = C.jam; ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('!', it.x, it.y - 10);
+      }
+      const g = bots[0].guess;
+      if (mode === 'infer' && g && g.alive) {
+        ctx.strokeStyle = C.partner; ctx.lineWidth = 1.4; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.arc(g.x, g.y, 12, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      }
       bots.forEach(function (b, i) {
         let x = b.x, y = b.y;
-        if (i === 1 && Math.hypot(bots[0].x - b.x, bots[0].y - b.y) < 9) { x += 7; y -= 5; }
-        ctx.fillStyle = b.me ? C.accent : C.muted; ctx.strokeStyle = C.paper; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(x, y, 7, 0, TAU); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = C.paper; ctx.font = 'bold 8px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(b.me ? 'A' : 'B', x, y + 0.5); ctx.textBaseline = 'alphabetic';
+        if (i === 1 && d(bots[0], b) < 16) { x += 13; y -= 8; }
+        ctx.fillStyle = b.me ? C.accent : C.partner; ctx.strokeStyle = C.paper; ctx.lineWidth = 2;
+        roundRect(ctx, x - 8, y - 8, 16, 16, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(b.me ? 'A' : 'B', x, y + 0.5);
+        ctx.textBaseline = 'alphabetic';
       });
       flashes.forEach(function (f) {
-        const a = 1 - (t - f.t) / 0.8; ctx.strokeStyle = C.jam; ctx.globalAlpha = a; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(f.x, f.y, 8 + (1 - a) * 10, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+        const a = 1 - (t - f.t) / 0.9; ctx.globalAlpha = a; ctx.fillStyle = C.jam; ctx.font = '600 10px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('wasted trip', f.x, f.y - 14 - (1 - a) * 8); ctx.globalAlpha = 1;
       });
     };
     return self;
@@ -184,106 +205,103 @@
 
   /* ---------------- forecast ---------------- */
   function Forecast() {
-    const P = { past: 9, future: 4, lead: 1.4, dur: 2.8, depth: 0.36, horizon: 2 };
+    const P = { past: 9, future: 3, lead: 2.6, dur: 3.2, depth: 0.42, horizon: 2 };
     let W, H, t, events, errs;
-    const self = { P: P, modes: ['history', 'event'], mode: 'history' };
-    function base(x) { return 0.62 + 0.18 * Math.sin(x * TAU / 11) + 0.05 * Math.sin(x * TAU / 3.7 + 1); }
-    function noise(x) { return 0.025 * Math.sin(x * 7.3) + 0.018 * Math.sin(x * 13.1 + 2); }
+    const self = {};
+    function base(x) { return 0.66 + 0.14 * Math.sin(x * TAU / 12) + 0.04 * Math.sin(x * TAU / 4.1 + 1); }
+    function noise(x) { return 0.02 * Math.sin(x * 7.3) + 0.014 * Math.sin(x * 13.1 + 2); }
     function dipAt(x, known) {
-      let d = 0;
+      let v = 0;
       events.forEach(function (e) {
         if (known !== undefined && e.report > known) return;
         const u = (x - e.report - P.lead) / P.dur;
-        if (u > 0 && u < 1) d -= P.depth * e.size * Math.pow(Math.sin(Math.PI * u), 2);
+        if (u > 0 && u < 1) v -= P.depth * e.size * Math.pow(Math.sin(Math.PI * u), 2);
       });
-      return d;
+      return v;
     }
     function actual(x) { return base(x) + dipAt(x) + noise(x); }
-    function forecastFrom(now, x, mode) { return base(x) + (mode === 'event' ? dipAt(x, now) : 0) + (actual(now) - base(now) - (mode === 'event' ? dipAt(now, now) : 0)) * Math.exp(-(x - now) * 1.2); }
-    function ensureEvents(until) {
-      let last = events.length ? events[events.length - 1].report : -P.past - 4;
-      while (last < until) { last += 5 + Math.random() * 4; events.push({ report: last, size: 0.75 + Math.random() * 0.5 }); }
-    }
-    self.reset = function (w, h) { W = w; H = h; t = 0; events = []; errs = { history: [], event: [] }; ensureEvents(P.future + 10); };
+    function fc(now, x, aware) { const known = aware ? dipAt(x, now) : 0, resid = actual(now) - base(now) - (aware ? dipAt(now, now) : 0); return base(x) + known + resid * Math.exp(-(x - now) * 1.2); }
+    function ensure(until) { let last = events.length ? events[events.length - 1].report : -P.past - 3; while (last < until) { last += 6 + Math.random() * 3; events.push({ report: last, size: 0.8 + Math.random() * 0.4 }); } }
+    self.reset = function (w, h) { W = w; H = h; t = 0; events = []; errs = { history: [], event: [] }; ensure(P.future + 12); };
     self.step = function (dt) {
-      t += dt; ensureEvents(t + P.future + 10);
+      t += dt; ensure(t + P.future + 12);
       events = events.filter(function (e) { return e.report > t - P.past - P.lead - P.dur - 1; });
-      if (Math.random() < dt * 8) ['history', 'event'].forEach(function (m) {
-        errs[m].push(Math.abs(actual(t) - forecastFrom(t - P.horizon, t, m)));
-        if (errs[m].length > 120) errs[m].shift();
-      });
+      if (Math.random() < dt * 8) {
+        errs.history.push(Math.abs(actual(t) - fc(t - P.horizon, t, false))); errs.event.push(Math.abs(actual(t) - fc(t - P.horizon, t, true)));
+        if (errs.history.length > 140) { errs.history.shift(); errs.event.shift(); }
+      }
     };
     self.statFor = function (m) { const e = errs[m]; return e.length < 20 ? null : e.reduce(function (a, b) { return a + b; }, 0) / e.length * 100; };
-    self.stat = function () { return self.statFor(self.mode); };
     self.format = function (x) { return x.toFixed(1); };
-    self.clear = function () {};
     self.draw = function (ctx, C) {
-      const nowX = W * 0.66, sx = function (x) { return nowX + (x - t) / P.past * nowX; }, fx = function (x) { return nowX + (x - t) / P.future * (W - nowX - 10); };
-      const sy = function (v) { return 18 + (1 - (v + 0.12) / 1.06) * (H - 32); };
-      ctx.strokeStyle = C.road; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(nowX, 4); ctx.lineTo(nowX, H - 4); ctx.stroke();
+      const padL = 34, padR = 8, top = 22, bottom = H - 16;
+      const nowX = padL + (W - padL - padR) * 0.64;
+      const tx = function (x) { return x <= t ? nowX - (t - x) / P.past * (nowX - padL) : nowX + (x - t) / P.future * (W - padR - nowX); };
+      const sy = function (v) { return top + (1 - (v - 0.1) / 0.85) * (bottom - top); };
+      /* axis */
+      ctx.fillStyle = C.subtle; ctx.font = '10px system-ui, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('speed', 2, top + 4);
+      ctx.strokeStyle = C.road; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padL, bottom); ctx.lineTo(W - padR, bottom); ctx.stroke();
+      /* future shading */
+      ctx.fillStyle = C.dark ? 'rgba(255,255,255,.03)' : 'rgba(31,95,168,.035)'; ctx.fillRect(nowX, top - 8, W - padR - nowX, bottom - top + 8);
+      ctx.strokeStyle = C.subtle; ctx.globalAlpha = 0.5; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(nowX, top - 8); ctx.lineTo(nowX, bottom); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.fillStyle = C.subtle; ctx.textAlign = 'center'; ctx.fillText('now', nowX, bottom + 12);
+      ctx.textAlign = 'left'; ctx.fillText('next minutes →', nowX + 6, top - 10 + 9);
+      /* incidents */
       events.forEach(function (e) {
         if (e.report > t || e.report < t - P.past) return;
-        const x = sx(e.report); ctx.fillStyle = C.jam;
-        ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x + 4, 9); ctx.lineTo(x, 14); ctx.lineTo(x - 4, 9); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = C.jamSoft; ctx.beginPath(); ctx.moveTo(x, 14); ctx.lineTo(x, H - 4); ctx.stroke();
+        const x = tx(e.report);
+        ctx.strokeStyle = C.jam; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.fillStyle = C.jam; ctx.beginPath(); ctx.moveTo(x, top - 9); ctx.lineTo(x + 6, top + 2); ctx.lineTo(x - 6, top + 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 8px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', x, top + 1);
+        if (x - padL > 50) { ctx.fillStyle = C.jam; ctx.font = '600 10px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillText('incident reported', x - 8, top + 1); }
       });
-      /* forecast band and line */
-      const steps = 40, band = [], line = [];
-      for (let i = 0; i <= steps; i++) {
-        const x = t + i / steps * P.future, f = forecastFrom(t, x, self.mode), w = (self.mode === 'event' ? 0.03 : 0.05) + 0.03 * (i / steps) * P.future;
-        band.push([fx(x), sy(f + w), sy(f - w)]); line.push([fx(x), sy(f)]);
-      }
-      ctx.fillStyle = C.soft; ctx.beginPath();
-      band.forEach(function (b, i) { i ? ctx.lineTo(b[0], b[1]) : ctx.moveTo(b[0], b[1]); });
-      for (let i = band.length - 1; i >= 0; i--) ctx.lineTo(band[i][0], band[i][2]);
-      ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath();
-      line.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke(); ctx.setLineDash([]);
-      /* what actually happens next, faint */
-      ctx.strokeStyle = C.subtle; ctx.globalAlpha = 0.28; ctx.lineWidth = 1.5; ctx.beginPath();
-      for (let i = 0; i <= steps; i++) { const x = t + i / steps * P.future; i ? ctx.lineTo(fx(x), sy(actual(x))) : ctx.moveTo(fx(x), sy(actual(x))); }
-      ctx.stroke(); ctx.globalAlpha = 1;
-      /* history */
-      ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath();
-      for (let i = 0; i <= 90; i++) { const x = t - P.past + i / 90 * P.past; i ? ctx.lineTo(sx(x), sy(actual(x))) : ctx.moveTo(sx(x), sy(actual(x))); }
-      ctx.stroke();
-      ctx.fillStyle = C.subtle; ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('now', nowX, H - 1);
+      const line = function (f, col, w, dash, from, to) {
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath();
+        for (let i = 0; i <= 60; i++) { const x = from + (to - from) * i / 60; i ? ctx.lineTo(tx(x), sy(f(x))) : ctx.moveTo(tx(x), sy(f(x))); }
+        ctx.stroke(); ctx.setLineDash([]);
+      };
+      line(actual, C.road, 6, null, t, t + P.future);
+      line(function (x) { return fc(t, x, true); }, C.accent, 2.6, null, t, t + P.future);
+      line(function (x) { return fc(t, x, false); }, C.subtle, 2, [5, 4], t, t + P.future);
+      line(actual, C.ink, 2, null, t - P.past, t);
+      ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(nowX, sy(actual(t)), 3.2, 0, TAU); ctx.fill();
     };
     return self;
   }
 
-  const kinds = { traffic: Traffic, intent: Intent, forecast: Forecast };
-
+  /* ---------------- wiring ---------------- */
   document.querySelectorAll('[data-line-demo]').forEach(function (root) {
-    const make = kinds[root.dataset.lineDemo]; if (!make) return;
-    const sim = make();
-    const canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
-    const buttons = root.querySelectorAll('[data-mode]');
+    const kind = root.dataset.lineDemo;
+    const panels = Array.prototype.map.call(root.querySelectorAll('.demo-panel'), function (el, i) {
+      const sim = kind === 'traffic' ? Traffic(el.dataset.mode) : kind === 'intent' ? Intent(el.dataset.mode, 11) : Forecast();
+      return { el: el, sim: sim, canvas: el.querySelector('canvas'), ctx: el.querySelector('canvas').getContext('2d'), W: 0, H: 0 };
+    });
     const outs = {}; root.querySelectorAll('[data-stat]').forEach(function (el) { outs[el.dataset.stat] = el; });
-    const shown = {};
-    let C = palette(), running = false, visible = false, last = 0, W = 0, H = 0, started = !reduceMotion, ticks = 0;
+    let C = palette(), running = false, visible = false, last = 0, ticks = 0, started = !reduceMotion;
 
     function size() {
-      W = root.querySelector('.demo-stage').clientWidth; H = W < 520 ? 104 : 118;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      sim.reset(W, H); for (let i = 0; i < 300; i++) sim.step(1 / 30); sim.clear(); draw();
+      panels.forEach(function (p) {
+        p.W = p.canvas.parentElement.clientWidth; p.H = kind === 'forecast' ? (p.W < 520 ? 130 : 140) : (p.W < 300 ? 104 : 116);
+        const dpr = window.devicePixelRatio || 1;
+        p.canvas.width = Math.round(p.W * dpr); p.canvas.height = Math.round(p.H * dpr); p.canvas.style.height = p.H + 'px';
+        p.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        p.sim.reset(p.W, p.H); for (let i = 0; i < 240; i++) p.sim.step(1 / 30);
+      });
+      draw(); stats();
     }
-    function draw() { if (!W) return; ctx.clearRect(0, 0, W, H); sim.draw(ctx, C); }
+    function draw() { panels.forEach(function (p) { if (!p.W) return; p.ctx.clearRect(0, 0, p.W, p.H); p.sim.draw(p.ctx, C); }); }
     function stats() {
-      sim.modes.forEach(function (m) {
-        const v = sim.statFor ? sim.statFor(m) : (m === sim.mode ? sim.stat() : null);
-        if (v !== null && v !== undefined) shown[m] = v;
-        if (outs[m]) outs[m].textContent = shown[m] === undefined ? '—' : sim.format(shown[m]);
+      panels.forEach(function (p) {
+        if (p.sim.statFor) Object.keys(outs).forEach(function (m) { const v = p.sim.statFor(m); if (v !== null) outs[m].textContent = p.sim.format(v); });
+        else { const v = p.sim.stat(); if (v !== null && outs[p.el.dataset.mode]) outs[p.el.dataset.mode].textContent = p.sim.format(v); }
       });
     }
     function frame(now) {
       if (!running) return;
       const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
-      sim.step(dt); draw(); if (++ticks % 15 === 0) stats();
+      panels.forEach(function (p) { p.sim.step(dt); });
+      draw(); if (++ticks % 20 === 0) stats();
       requestAnimationFrame(frame);
     }
     function update() {
@@ -291,17 +309,12 @@
       if (on === running) return; running = on;
       if (on) { last = performance.now(); requestAnimationFrame(frame); }
     }
-    function setMode(m) {
-      sim.mode = m; sim.clear();
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
-      root.dataset.mode = m;
-    }
-    buttons.forEach(function (b) { b.addEventListener('click', function () { started = true; setMode(b.dataset.mode); update(); }); });
+    root.addEventListener('click', function () { if (!started) { started = true; root.classList.remove('is-paused'); update(); } });
+    if (!started) root.classList.add('is-paused');
     new MutationObserver(function () { C = palette(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    if ('ResizeObserver' in window) { let rw = 0; new ResizeObserver(function () { const w = root.querySelector('.demo-stage').clientWidth; if (Math.abs(w - rw) > 2) { rw = w; size(); } }).observe(root); } else size();
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; update(); }).observe(canvas); else { visible = true; }
+    if ('ResizeObserver' in window) { let rw = 0; new ResizeObserver(function () { const w = root.clientWidth; if (Math.abs(w - rw) > 2) { rw = w; size(); } }).observe(root); } else size();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; update(); }).observe(root); else visible = true;
     document.addEventListener('visibilitychange', update);
-    setMode(sim.modes[0]); update();
-    root.__demo = { sim: sim, run: function (m, seconds) { sim.mode = m; sim.reset(W, H); for (let i = 0; i < 300; i++) sim.step(1 / 30); sim.clear(); for (let i = 0; i < seconds * 30; i++) sim.step(1 / 30); return sim.statFor ? sim.statFor(m) : sim.stat(); } };
+    root.__demo = { panels: panels, run: function (seconds) { panels.forEach(function (p) { p.sim.reset(p.W, p.H); for (let i = 0; i < seconds * 30; i++) p.sim.step(1 / 30); }); stats(); return Object.keys(outs).map(function (k) { return k + ':' + outs[k].textContent; }).join(' '); } };
   });
 })();
