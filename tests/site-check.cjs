@@ -241,7 +241,7 @@ fs.mkdirSync(output, { recursive: true });
   assert.deepEqual(await page.locator('.research-levels .level-name').allTextContents(), ['Collective', 'Interaction', 'Individual']);
   assert.ok(await page.locator('.line-projects li').count() >= 9);
   assert.equal(await page.locator('.interest-card').count(), 3);
-  assert.equal(await page.locator('[data-line-demo] canvas').count(), 5);
+  assert.equal(await page.locator('[data-line-demo]').count(), 0);
   assert.equal(await page.locator('.main-nav a[href$="/talks/"], .main-nav a[href$="/service/"]').count(), 0);
   await page.goto(base);
   assert.equal(await page.locator('.profile-interests li').count(), 3);
