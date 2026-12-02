@@ -38,12 +38,14 @@
         "IEEE Transactions on Information Forensics and Security (TIFS)",
         "IEEE Transactions on Dependable and Secure Computing (TDSC)",
         "IEEE Transactions on Industrial Informatics (TII)",
+        "IEEE Transactions on Mobile Computing (TMC)",
+        "IEEE Internet of Things Journal (IoT-J)",
         "IEEE Transactions on Big Data (TBD)",
         "IEEE Access",
         "Intelligent Transportation Infrastructure (ITI)"
       ],
-      "venues_en": "IEEE Transactions on Information Forensics and Security (TIFS); IEEE Transactions on Dependable and Secure Computing (TDSC); IEEE Transactions on Industrial Informatics (TII); IEEE Transactions on Big Data (TBD); IEEE Access; Intelligent Transportation Infrastructure (ITI)",
-      "venues_zh": "IEEE Transactions on Information Forensics and Security (TIFS)；IEEE Transactions on Dependable and Secure Computing (TDSC)；IEEE Transactions on Industrial Informatics (TII)；IEEE Transactions on Big Data (TBD)；IEEE Access；Intelligent Transportation Infrastructure (ITI)"
+      "venues_en": "IEEE Transactions on Information Forensics and Security (TIFS); IEEE Transactions on Dependable and Secure Computing (TDSC); IEEE Transactions on Industrial Informatics (TII); IEEE Transactions on Mobile Computing (TMC); IEEE Internet of Things Journal (IoT-J); IEEE Transactions on Big Data (TBD); IEEE Access; Intelligent Transportation Infrastructure (ITI)",
+      "venues_zh": "IEEE Transactions on Information Forensics and Security (TIFS)；IEEE Transactions on Dependable and Secure Computing (TDSC)；IEEE Transactions on Industrial Informatics (TII)；IEEE Transactions on Mobile Computing (TMC)；IEEE Internet of Things Journal (IoT-J)；IEEE Transactions on Big Data (TBD)；IEEE Access；Intelligent Transportation Infrastructure (ITI)"
     },
     {
       "role_en": "Conference reviewing",
