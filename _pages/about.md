@@ -54,10 +54,5 @@ redirect_from:
   {% include sections/publications.html home=true %}
  </section>
 
- <section class="home-part" id="cv" aria-labelledby="cv-part-title">
-  <div class="home-part-head"><h2 id="cv-part-title">CV</h2><a class="text-link" href="{{ '/cv/' | relative_url }}">Open page{% include icon.html name="arrow" %}</a></div>
-  {% include sections/cv.html home=true %}
- </section>
-
 </div>
 </div>
