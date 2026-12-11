@@ -96,8 +96,8 @@ fs.mkdirSync(output, { recursive: true });
         assert.equal(state.htmlLang, "en");
         assert.equal(await page.locator('a[href*="/life/"]').count(), 0);
         assert.equal(await page.locator('.footer-invitation, .contact-note').count(), 0);
-        assert.equal(await page.locator('.site-version time').textContent(), '2026-11-24');
-        assert.equal(await page.locator('.site-version time').getAttribute('datetime'), '2026-11-24');
+        assert.equal(await page.locator('.site-version time').textContent(), '2026-12-11');
+        assert.equal(await page.locator('.site-version time').getAttribute('datetime'), '2026-12-11');
         if (route === 'cv/') assert(!/20\d{2}\.\d{2}/.test(await page.locator('.cv-awards').innerText()));
         report.push({ route, width, lang, ...state });
       }
@@ -142,56 +142,20 @@ fs.mkdirSync(output, { recursive: true });
   await page.goto(base + "publications/");
   assert.equal(
     await page.locator(".publication-list .paper:visible").count(),
-    9,
+    10,
   );
-  assert.equal(await page.locator('.publication-list .publication-preview').count(), 9);
-  assert.equal(await page.locator('.publication-list .publication-preview img').count(), 9);
-  assert.equal(await page.locator('.publication-list .preview-placeholder').count(), 0);
+  assert.equal(await page.locator('.publication-list .paper-thumb img').count(), 9);
+  assert.equal(await page.locator('.publication-tools, #publication-search, #results-count').count(), 0);
   assert.equal(await page.locator('.page-description').count(), 0);
   const publicationYears = await page
-    .locator(".publication-list .paper .paper-meta > span:first-child")
-    .allTextContents();
+    .locator(".publication-list .paper")
+    .evaluateAll((items) => items.map((item) => Number(item.dataset.year)));
   assert.deepEqual(
-    publicationYears.map(Number),
-    [...publicationYears].map(Number).sort((a, b) => b - a),
-  );
-  await page.locator('[data-filter="journal"]').click();
-  assert.equal(
-    await page.locator(".publication-list .paper:visible").count(),
-    2,
-  );
-  await page.locator('[data-filter="conference"]').click();
-  assert.equal(
-    await page.locator(".publication-list .paper:visible").count(),
-    4,
-  );
-  await page.locator('[data-filter="preprint"]').click();
-  assert.equal(
-    await page.locator(".publication-list .paper:visible").count(),
-    3,
-  );
-  await page.locator('[data-filter="all"]').click();
-  await page.locator("#publication-search").fill("AskNearby");
-  assert.equal(
-    await page.locator(".publication-list .paper:visible").count(),
-    1,
-  );
-  await page.locator("#publication-search").fill("MF-AttnBiLSTM");
-  assert.equal(
-    await page.locator(".publication-list .paper:visible").count(),
-    1,
+    publicationYears,
+    [...publicationYears].sort((a, b) => b - a),
   );
   assert((await page.locator("#mf-attnbilstm").innerText()).includes("2952–2957"));
-  await page.locator("#publication-search").fill("no-such-publication");
-  assert(await page.locator("#no-results").isVisible());
-  await page.evaluate(() => {
-    location.hash = "event-causnet";
-  });
-  await page.waitForFunction(() => !document.getElementById("event-causnet").hidden);
-  assert.equal(
-    await page.locator(".publication-list .paper:visible").count(),
-    9,
-  );
+  assert.equal(await page.locator('.page-title-row a[href*="scholar.google"]').count(), 1);
   // Clipboard behavior and its actual copied content.
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.locator("#event-causnet .copy-citation").click();
@@ -217,7 +181,7 @@ fs.mkdirSync(output, { recursive: true });
   assert((await page.locator("#academic-service").innerText()).includes("Information Forensics and Security"));
   assert((await page.locator("#academic-service").innerText()).includes("American Control Conference"));
   assert((await page.locator("#academic-service").innerText()).includes("IEEE Access"));
-  assert((await page.locator("#programs").innerText()).includes("2022–2023"));
+  assert((await page.locator("#programs").innerText()).includes("2022 – 2023"));
   assert.equal(await page.locator("#skills").count(), 0);
   assert((await page.locator("#qianmo").innerText()).includes("Present"));
   assert.equal(await page.locator(".cv-experience-entry li:visible").evaluateAll(items => items.filter(item => !item.innerText.trim()).length), 0);
@@ -238,19 +202,24 @@ fs.mkdirSync(output, { recursive: true });
   assert.equal(removedLife.status(), 404);
   await page.goto(base + 'projects/');
   assert.equal(await page.locator('.research-line').count(), 3);
-  assert.deepEqual(await page.locator('.research-levels .level-name').allTextContents(), ['Collective', 'Interaction', 'Individual']);
+  assert.equal(await page.locator('.research-levels').count(), 0);
+  assert.deepEqual(await page.locator('.research-line .eyebrow').allTextContents(), ['01 · Collective', '02 · Interaction', '03 · Individual']);
   assert.ok(await page.locator('.line-projects li').count() >= 9);
   assert.equal(await page.locator('.interest-card').count(), 3);
   assert.equal(await page.locator('[data-line-demo]').count(), 0);
   assert.equal(await page.locator('.main-nav a[href$="/talks/"], .main-nav a[href$="/service/"]').count(), 0);
   await page.goto(base);
   assert.equal(await page.locator('.profile-interests li').count(), 3);
-  assert.equal(await page.locator('.home-service, #service').count(), 0);
-  assert.equal(await page.locator('#places').count(), 0);
-  assert.equal(await page.locator('.home-main .pub').count(), 2);
-  assert((await page.locator('.news-list li').first().innerText()).includes('2026.11'));
-  assert((await page.locator('.news-list li').first().innerText()).includes('INFORMS'));
-  assert((await page.locator('.news-list li').nth(1).innerText()).includes('SIAS Lab'));
+  assert.equal(await page.locator('#places').count(), 1);
+  assert.equal(await page.locator('.home-main .publication-list .paper').count(), 10);
+  assert.equal(await page.locator('.home-main .research-line').count(), 3);
+  assert.equal(await page.locator('.home-main #academic-service').count(), 1);
+  assert.equal(await page.locator('.home-main #spatial-identity').count(), 1);
+  const duplicateIds = await page.evaluate(() => { const seen = new Set(); const dup = []; document.querySelectorAll('[id]').forEach((el) => { if (seen.has(el.id)) dup.push(el.id); seen.add(el.id); }); return dup; });
+  assert.deepEqual(duplicateIds, []);
+  assert((await page.locator('.news-list li').first().innerText()).includes('2026.12'));
+  assert((await page.locator('.news-list li').first().innerText()).includes('Transactions in GIS'));
+  assert((await page.locator('.news-list li').nth(1).innerText()).includes('INFORMS'));
   // The CV download is hidden while the CV is being updated (see _config.yml author.cv).
   assert.equal(await page.locator('a[href$="CV.pdf"]').count(), 0, 'CV download link should be hidden');
   await page.screenshot({
@@ -289,7 +258,7 @@ fs.mkdirSync(output, { recursive: true });
     null,
   );
   assert.equal(
-    await page.locator(".footer-socials a").first().getAttribute("rel"),
+    await page.locator(".footer-socials a[href^=\"http\"]").first().getAttribute("rel"),
     "noopener noreferrer",
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -308,7 +277,7 @@ fs.mkdirSync(output, { recursive: true });
   assert(await staticPage.locator("#main-nav").isVisible());
   assert.equal(
     await staticPage.locator(".publication-list .paper:visible").count(),
-    9,
+    10,
   );
   assert.equal(
     await staticPage.locator(".publication-tools").isVisible(),
@@ -328,9 +297,6 @@ fs.mkdirSync(output, { recursive: true });
       "English-only content",
       "images",
       "anchors and routes",
-      "filters",
-      "search",
-      "empty state",
       "deep links",
       "clipboard",
       "persistent theme",

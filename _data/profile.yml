@@ -68,6 +68,11 @@
       "tags": "Multi-agent RL · Zero-shot coordination · Theory of mind",
       "projects": [
         {
+          "title": "Keeping AV fleets coordinated across regions under limited communication",
+          "desc": "How vehicles in different parts of a road network can stay coordinated when each can only talk to a few others, beyond its immediate road neighbors.",
+          "meta": "Submitted to AAMAS 2027"
+        },
+        {
           "title": "Dynamic AGV scheduling in unmanned warehouses",
           "desc": "How to dispatch a fleet of warehouse robots so that orders finish as early as possible, picking stations share the work evenly, and robots never jam or deadlock one another.",
           "meta": "MathorCup 2022 · National Second Prize",
@@ -91,6 +96,12 @@
           "meta": "Submitted to KDD 2027",
           "url": "/publications/#event-causnet",
           "id": "event-causnet"
+        },
+        {
+          "title": "Measuring cross-border spatial identity with LLMs",
+          "desc": "Using large language models to read how people on both sides of the Shenzhen–Hong Kong border feel about, picture and belong to places, from millions of multilingual social media posts.",
+          "meta": "Transactions in GIS (accepted)",
+          "url": "/publications/#spatial-identity"
         },
         {
           "title": "AskNearby: an LLM app for neighborhood information and place recommendations",
@@ -122,6 +133,12 @@
     }
   ],
   "news": [
+    {
+      "date": "2026.12",
+      "en": "Paper on measuring cross-border <strong>spatial identity with LLMs</strong> accepted at <strong>Transactions in GIS</strong>.",
+      "zh": "利用大语言模型测度跨境空间认同的论文被 Transactions in GIS 接收。",
+      "url": "/publications/#spatial-identity"
+    },
     {
       "date": "2026.11",
       "en": "Talk at <strong>INFORMS 2026</strong>: selective coordination of AV fleets to protect critical roads in wildfires.",
@@ -166,7 +183,7 @@
       "zh": "南加州大学",
       "degree_en": "PhD · Intelligent Transportation Systems",
       "degree_zh": "在读博士 · 智能交通系统",
-      "date": "2026.08–present"
+      "date": "Aug. 2026 – Present"
     },
     {
       "short": "PKU",
@@ -174,7 +191,7 @@
       "zh": "北京大学",
       "degree_en": "M.Sc. · Urban Planning / Smart City & Big Data",
       "degree_zh": "城市规划硕士 · 智慧城市与大数据",
-      "date": "2023–2026"
+      "date": "2023 – 2026"
     },
     {
       "short": "BJTU",
@@ -182,7 +199,7 @@
       "zh": "北京交通大学",
       "degree_en": "B.Eng. · Traffic Engineering; B.Econ. · Finance",
       "degree_zh": "交通工程工学学士；金融学经济学学士",
-      "date": "2019–2023"
+      "date": "2019 – 2023"
     }
   ],
   "focus": {

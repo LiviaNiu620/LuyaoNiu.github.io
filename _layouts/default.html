@@ -48,18 +48,15 @@
  <div class="page-heading">
   <a class="back-link" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> <span lang="en">Back to home</span><span lang="zh">返回首页</span></a>
   <p class="eyebrow">{{ page.eyebrow | default: 'THE ACADEMIC INDEX' }}</p>
-  <h1><span lang="en">{{ page.title }}</span><span lang="zh">{{ page.title_zh }}</span></h1>
+  <div class="page-title-row"><h1><span lang="en">{{ page.title }}</span><span lang="zh">{{ page.title_zh }}</span></h1>{% if page.heading_link %}<a class="text-link" href="{{ site.author[page.heading_link] }}">{{ page.heading_link_label }} {% include icon.html name="external" %}</a>{% endif %}</div>
   {% if page.collection == 'posts' %}<p class="post-meta"><a href="{{ '/notes/' | relative_url }}">Notes</a> · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>{% endif %}
   {% if page.description and page.description != '' %}<p class="page-description"><span lang="en">{{ page.description }}</span><span lang="zh">{{ page.description_zh }}</span></p>{% endif %}
  </div>
 {% endunless %}
 {% if page.collection == 'posts' %}<article class="post-body">{{ content }}</article>{% include comments.html %}{% else %}{{ content }}{% endif %}
 </main>
-<footer class="site-footer container">
- <div class="footer-contact" id="contact">
-  <div class="contact-details"><a class="contact-email" href="mailto:{{ site.author.email }}">{{ site.author.email }} {% include icon.html name="external" %}</a><div class="footer-socials"><a href="{{ site.author.googlescholar }}">Google Scholar {% include icon.html name="external" %}</a><a href="{{ site.author.orcid }}">ORCID {% include icon.html name="external" %}</a><a href="https://github.com/{{ site.author.github }}">GitHub {% include icon.html name="external" %}</a>{% if site.author.linkedin %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn {% include icon.html name="external" %}</a>{% endif %}</div></div>
- </div>
- <div class="footer-bottom"><span>© {{ site.time | date: '%Y' }} Luyao Niu <span class="footer-dot">·</span> <span lang="en">Made with curiosity in Los Angeles.</span><span lang="zh">在洛杉矶，保持好奇。</span></span><span class="site-version"><span lang="en">Version updated</span><span lang="zh">版本更新</span> <time datetime="{{ site.data.site_version.updated }}">{{ site.data.site_version.updated }}</time></span><a href="#main" class="back-top"><span lang="en">Back to top</span><span lang="zh">返回顶部</span> {% include icon.html name="up" %}</a></div>
+<footer class="site-footer container" id="contact">
+ <div class="footer-line"><span>© {{ site.time | date: '%Y' }} Luyao Niu <span class="footer-dot">·</span> <span class="site-version">Updated <time datetime="{{ site.data.site_version.updated }}">{{ site.data.site_version.updated }}</time></span></span><nav class="footer-socials" aria-label="Contact and profiles"><a href="mailto:{{ site.author.email }}">Email</a><a href="{{ site.author.googlescholar }}">Google Scholar</a><a href="https://github.com/{{ site.author.github }}">GitHub</a>{% if site.author.linkedin %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>{% endif %}</nav></div>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>

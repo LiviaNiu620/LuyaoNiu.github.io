@@ -1,5 +1,17 @@
 [
   {
+    "id": "spatial-identity",
+    "title": "Leveraging Large Language Models to Measure Cross-Border Spatial Identity from Multilingual Social Media Data",
+    "authors": "Niu, L.*; Wang, Y.*; He, S.; Guo, W.; Niu, C.; Zhang, W.",
+    "year": 2026,
+    "kind": "journal",
+    "status": "accepted",
+    "venue": "Transactions in GIS",
+    "note_en": "* Equal contribution.",
+    "note_zh": "* 共同第一作者。",
+    "citation": "Niu, L.; Wang, Y.; He, S.; Guo, W.; Niu, C.; Zhang, W. (2026). Leveraging Large Language Models to Measure Cross-Border Spatial Identity from Multilingual Social Media Data. Transactions in GIS (accepted)."
+  },
+  {
     "id": "geosplit",
     "title": "GeoSplit: Selective Edge–Server Map Acquisition for Cross-User Travel-Mode Recognition",
     "short": "GeoSplit",
@@ -85,7 +97,7 @@
     "year": 2025,
     "kind": "conference",
     "status": "published",
-    "venue": "GLOBECOM 2025 — 2025 IEEE Global Communications Conference",
+    "venue": "IEEE GLOBECOM 2025",
     "published_date": "2025-12-08",
     "pages": "2952–2957",
     "details_en": "Published Dec. 8, 2025 · pp. 2952–2957 · IEEE",
@@ -131,53 +143,53 @@
     "citation": "Zhu, H.; Zhang, W.; Huang, N.; Li, B.; Niu, L.; …; Liu, X. (2024). PlanGPT: Enhancing Urban Planning with Tailored Language Model and Efficient Retrieval. arXiv (Preprint). https://doi.org/10.48550/arXiv.2402.19273"
   },
   {
-    "id":"blind-spots",
-    "title":"Blind Spots: How Uneven Information Shapes Competing Autonomous Fleets and Where to Place Public Sensing",
-    "authors":"Niu, L.; Li, R.",
-    "year":2026,
-    "kind":"preprint",
-    "status":"working",
-    "venue":"",
-    "citation":"Niu, L.; Li, R. (2026). Blind Spots: How Uneven Information Shapes Competing Autonomous Fleets and Where to Place Public Sensing. Working manuscript."
+    "id": "blind-spots",
+    "title": "Blind Spots: How Uneven Information Shapes Competing Autonomous Fleets and Where to Place Public Sensing",
+    "authors": "Niu, L.; Li, R.",
+    "year": 2026,
+    "kind": "preprint",
+    "status": "working",
+    "venue": "",
+    "citation": "Niu, L.; Li, R. (2026). Blind Spots: How Uneven Information Shapes Competing Autonomous Fleets and Where to Place Public Sensing. Working manuscript."
   },
   {
-    "id":"critical-roads",
-    "title":"Protecting Critical Roads during Wildfires: Selective Coordination of Commercial AV Fleets",
-    "authors":"Niu, L.; Li, R.",
-    "year":2026,
-    "kind":"preprint",
-    "status":"working",
-    "venue":"",
-    "citation":"Niu, L.; Li, R. (2026). Protecting Critical Roads during Wildfires: Selective Coordination of Commercial AV Fleets. Working manuscript."
+    "id": "critical-roads",
+    "title": "Protecting Critical Roads during Wildfires: Selective Coordination of Commercial AV Fleets",
+    "authors": "Niu, L.; Li, R.",
+    "year": 2026,
+    "kind": "preprint",
+    "status": "working",
+    "venue": "",
+    "citation": "Niu, L.; Li, R. (2026). Protecting Critical Roads during Wildfires: Selective Coordination of Commercial AV Fleets. Working manuscript."
   },
   {
-    "id":"braess-recovery",
-    "title":"Fleet Coordination for Braess Recovery: Organization and Penetration Thresholds on a Fixed Network",
-    "authors":"Niu, L.; Li, R.",
-    "year":2026,
-    "kind":"preprint",
-    "status":"working",
-    "venue":"",
-    "citation":"Niu, L.; Li, R. (2026). Fleet Coordination for Braess Recovery: Organization and Penetration Thresholds on a Fixed Network. Working manuscript."
+    "id": "braess-recovery",
+    "title": "Fleet Coordination for Braess Recovery: Organization and Penetration Thresholds on a Fixed Network",
+    "authors": "Niu, L.; Li, R.",
+    "year": 2026,
+    "kind": "preprint",
+    "status": "working",
+    "venue": "",
+    "citation": "Niu, L.; Li, R. (2026). Fleet Coordination for Braess Recovery: Organization and Penetration Thresholds on a Fixed Network. Working manuscript."
   },
   {
-    "id":"robotaxi-competition",
-    "title":"Operational Competition in Robotaxi Systems with Congestion and Heterogeneous Constraints",
-    "authors":"Tsao, M.; Guan, Y.; Niu, L.; Li, R.",
-    "year":2026,
-    "kind":"preprint",
-    "status":"working",
-    "venue":"",
-    "citation":"Tsao, M.; Guan, Y.; Niu, L.; Li, R. (2026). Operational Competition in Robotaxi Systems with Congestion and Heterogeneous Constraints. Working manuscript."
+    "id": "robotaxi-competition",
+    "title": "Operational Competition in Robotaxi Systems with Congestion and Heterogeneous Constraints",
+    "authors": "Tsao, M.; Guan, Y.; Niu, L.; Li, R.",
+    "year": 2026,
+    "kind": "preprint",
+    "status": "working",
+    "venue": "",
+    "citation": "Tsao, M.; Guan, Y.; Niu, L.; Li, R. (2026). Operational Competition in Robotaxi Systems with Congestion and Heterogeneous Constraints. Working manuscript."
   },
   {
-    "id":"spatial-satisfaction",
-    "title":"Designation is not experience: Visitor–host divergence in cross-border spatial satisfaction after integration policies in the Shenzhen–Hong Kong corridor, measured with large language models and calibrated interrupted time series",
-    "authors":"Niu, L.; Wang, Y.; Niu, C.; He, S.; Cai, Y.; Zhang, W.",
-    "year":2026,
-    "kind":"preprint",
-    "status":"working",
-    "venue":"",
-    "citation":"Niu, L.; Wang, Y.; Niu, C.; He, S.; Cai, Y.; Zhang, W. (2026). Designation is not experience: Visitor–host divergence in cross-border spatial satisfaction after integration policies in the Shenzhen–Hong Kong corridor, measured with large language models and calibrated interrupted time series. Working manuscript."
+    "id": "spatial-satisfaction",
+    "title": "Designation is not experience: Visitor–host divergence in cross-border spatial satisfaction after integration policies in the Shenzhen–Hong Kong corridor, measured with large language models and calibrated interrupted time series",
+    "authors": "Niu, L.; Wang, Y.; Niu, C.; He, S.; Cai, Y.; Zhang, W.",
+    "year": 2026,
+    "kind": "preprint",
+    "status": "working",
+    "venue": "",
+    "citation": "Niu, L.; Wang, Y.; Niu, C.; He, S.; Cai, Y.; Zhang, W. (2026). Designation is not experience: Visitor–host divergence in cross-border spatial satisfaction after integration policies in the Shenzhen–Hong Kong corridor, measured with large language models and calibrated interrupted time series. Working manuscript."
   }
 ]

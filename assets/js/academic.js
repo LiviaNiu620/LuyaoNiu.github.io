@@ -44,11 +44,6 @@
       zh ? "切换导航菜单" : "Toggle navigation menu",
     );
     $('meta[name="theme-color"]').content = dark ? "#0f141b" : "#ffffff";
-    const search = $("#publication-search");
-    if (search)
-      search.placeholder = zh
-        ? "搜索标题、作者、会议…"
-        : "Search title, author, venue…";
   }
   themeButton.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -89,61 +84,6 @@
       a.rel = "noopener noreferrer";
     }
   });
-  const papers = $$(".publication-list .paper");
-  let activeFilter = "all";
-  function filterPapers() {
-    if (!papers.length) return;
-    const query = ($("#publication-search")?.value || "")
-      .trim()
-      .toLocaleLowerCase();
-    let count = 0;
-    papers.forEach((paper) => {
-      paper.hidden = !(
-        (activeFilter === "all" || paper.dataset.kind === activeFilter) &&
-        paper.dataset.search.includes(query)
-      );
-      if (!paper.hidden) count++;
-    });
-    $("#no-results").hidden = count !== 0;
-    $("#results-count").textContent = isChinese()
-      ? `显示 ${count} / ${papers.length} 项研究`
-      : `${count} of ${papers.length} works`;
-  }
-  if (papers.length) {
-    $(".publication-tools").hidden = false;
-    $$(".filter-group button").forEach((button) =>
-      button.addEventListener("click", () => {
-        activeFilter = button.dataset.filter;
-        $$(".filter-group button").forEach((b) =>
-          b.setAttribute("aria-pressed", String(b === button)),
-        );
-        filterPapers();
-      }),
-    );
-    $("#publication-search").addEventListener("input", filterPapers);
-    // A deep link always reveals the requested record, including after filtering.
-    const revealHash = () => {
-      let id;
-      try {
-        id = decodeURIComponent(location.hash.slice(1));
-      } catch (_) {
-        return;
-      }
-      const target = document.getElementById(id);
-      if (target?.classList.contains("paper")) {
-        activeFilter = "all";
-        $("#publication-search").value = "";
-        $$(".filter-group button").forEach((b) =>
-          b.setAttribute("aria-pressed", String(b.dataset.filter === "all")),
-        );
-        filterPapers();
-        target.scrollIntoView({ block: "start" });
-      }
-    };
-    window.addEventListener("hashchange", revealHash);
-    filterPapers();
-    if (location.hash) requestAnimationFrame(revealHash);
-  }
   async function copyText(value) {
     try {
       await navigator.clipboard.writeText(value);

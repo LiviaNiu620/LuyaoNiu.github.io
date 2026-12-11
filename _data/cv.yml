@@ -32,7 +32,7 @@
   ],
   "service": [
     {
-      "role_en": "Journal reviewing",
+      "role_en": "Journal reviewer",
       "role_zh": "期刊审稿",
       "venues": [
         "IEEE Transactions on Information Forensics and Security (TIFS)",
@@ -48,7 +48,7 @@
       "venues_zh": "IEEE Transactions on Information Forensics and Security (TIFS)；IEEE Transactions on Dependable and Secure Computing (TDSC)；IEEE Transactions on Industrial Informatics (TII)；IEEE Transactions on Mobile Computing (TMC)；IEEE Internet of Things Journal (IoT-J)；IEEE Transactions on Big Data (TBD)；IEEE Access；Intelligent Transportation Infrastructure (ITI)"
     },
     {
-      "role_en": "Conference reviewing",
+      "role_en": "Conference reviewer",
       "role_zh": "会议审稿",
       "venues": [
         "American Control Conference (ACC)",
@@ -64,7 +64,7 @@
     {
       "en":"New Youth Global Competence Development Program",
       "zh":"新青年全球胜任力人才培养计划",
-      "date":"2022–2023",
+      "date":"2022 – 2023",
       "org_en":"China Education Association for International Exchange (CEAIE) and partner organizations",
       "org_zh":"中国教育国际交流协会及合作单位",
       "desc_en":"Participated in a program focused on international perspectives, global competence, and intercultural communication.",

@@ -27,7 +27,7 @@ redirect_from:
  </nav>
  <section class="profile-interests" aria-labelledby="interests-title">
   <h2 id="interests-title"><span lang="en">Research interests</span><span lang="zh">研究兴趣</span></h2>
-  <ul>{% for item in profile.research %}<li><a href="{{ '/projects/' | relative_url }}#{{ item.id }}"><span lang="en">{{ item.en }}</span><span lang="zh">{{ item.zh }}</span></a></li>{% endfor %}</ul>
+  <ul>{% for item in profile.research %}<li><a href="#{{ item.id }}"><span lang="en">{{ item.en }}</span><span lang="zh">{{ item.zh }}</span></a></li>{% endfor %}</ul>
  </section>
 </aside>
 
@@ -41,29 +41,22 @@ redirect_from:
 
  <section class="home-section" id="news" aria-labelledby="news-title">
   <h2 id="news-title"><span lang="en">News</span><span lang="zh">近期动态</span></h2>
-  <ol class="news-list">{% for news in profile.news %}<li><time datetime="{{ news.date | replace: '.', '-' }}">{{ news.date }}</time><p><span lang="en">{{ news.en }}</span><span lang="zh">{{ news.zh }}</span> <a class="row-link" href="{{ news.url | relative_url }}" aria-label="Details">{% include icon.html name="arrow" %}</a></p></li>{% endfor %}</ol>
+  <ol class="news-list">{% for news in profile.news %}<li><time datetime="{{ news.date | replace: '.', '-' }}">{{ news.date }}</time><p><span lang="en">{% if news.en contains '<a ' %}{{ news.en }}{% else %}<a class="news-link" href="{{ news.url | relative_url }}">{{ news.en }}</a>{% endif %}</span></p></li>{% endfor %}</ol>
  </section>
 
- {% assign visible_publications = site.data.publications | where_exp: 'paper', "paper.status != 'working'" %}
- {% assign publication_years = visible_publications | group_by: 'year' | sort: 'name' | reverse %}
- <section class="home-section" id="publications" aria-labelledby="selected-title">
-  <div class="home-section-head"><h2 id="selected-title"><span lang="en">Selected publications</span><span lang="zh">代表论文</span></h2><a class="text-link" href="{{ '/publications/' | relative_url }}"><span lang="en">All {{ visible_publications.size }}</span><span lang="zh">全部 {{ visible_publications.size }} 篇</span>{% include icon.html name="arrow" %}</a></div>
-  <div class="pub-list">{% for year in publication_years %}{% for paper in year.items %}{% if paper.featured %}{% include pub-compact.html paper=paper %}{% endif %}{% endfor %}{% endfor %}</div>
+<section class="home-part" id="research" aria-labelledby="research-part-title">
+  <div class="home-part-head"><h2 id="research-part-title">Research</h2><a class="text-link" href="{{ '/projects/' | relative_url }}">Open page{% include icon.html name="arrow" %}</a></div>
+  {% include sections/research.html home=true %}
  </section>
 
- <section class="home-section" id="education" aria-labelledby="education-title">
-  <h2 id="education-title"><span lang="en">Education</span><span lang="zh">教育经历</span></h2>
-  <ul class="row-list">{% for item in profile.education %}<li class="education-item"><span class="row-date">{{ item.date }}</span><div><strong><span lang="en">{{ item.en }}</span><span lang="zh">{{ item.zh }}</span></strong><span class="row-sub"><span lang="en">{{ item.degree_en }}</span><span lang="zh">{{ item.degree_zh }}</span></span></div></li>{% endfor %}</ul>
+ <section class="home-part" id="publications" aria-labelledby="publications-part-title">
+  <div class="home-part-head"><h2 id="publications-part-title">Publications &amp; talks</h2><a class="text-link" href="{{ '/publications/' | relative_url }}">Open page{% include icon.html name="arrow" %}</a></div>
+  {% include sections/publications.html home=true %}
  </section>
 
- <section class="home-section" id="experience" aria-labelledby="experience-title">
-  <div class="home-section-head"><h2 id="experience-title"><span lang="en">Experience</span><span lang="zh">工作经历</span></h2><a class="text-link" href="{{ '/cv/' | relative_url }}#experience"><span lang="en">Details</span><span lang="zh">详情</span>{% include icon.html name="arrow" %}</a></div>
-  <ul class="row-list">{% for item in site.data.experience.items %}<li><span class="row-date"><span lang="en">{{ item.en.date }}</span><span lang="zh">{{ item.zh.date }}</span></span><div><strong><span lang="en">{{ item.en.role }}</span><span lang="zh">{{ item.zh.role }}</span></strong><span class="row-sub"><span lang="en">{{ item.en.org | split: ' · ' | first }}</span><span lang="zh">{{ item.zh.org | split: ' · ' | first }}</span></span></div></li>{% endfor %}</ul>
- </section>
-
- <section class="home-section" id="honors" aria-labelledby="honors-title">
-  <div class="home-section-head"><h2 id="honors-title"><span lang="en">Selected honors</span><span lang="zh">主要荣誉</span></h2><a class="text-link" href="{{ '/cv/' | relative_url }}#awards-service"><span lang="en">All honors</span><span lang="zh">全部荣誉</span>{% include icon.html name="arrow" %}</a></div>
-  <ul class="plain-list">{% assign honors = cv.awards | first %}{% for item in honors.items limit: 4 %}<li><span lang="en">{{ item.en }}</span><span lang="zh">{{ item.zh }}</span></li>{% endfor %}</ul>
+ <section class="home-part" id="cv" aria-labelledby="cv-part-title">
+  <div class="home-part-head"><h2 id="cv-part-title">CV</h2><a class="text-link" href="{{ '/cv/' | relative_url }}">Open page{% include icon.html name="arrow" %}</a></div>
+  {% include sections/cv.html home=true %}
  </section>
 
 </div>

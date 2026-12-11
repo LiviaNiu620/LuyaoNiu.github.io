@@ -1,0 +1,10 @@
+{% assign visible_publications = site.data.publications | where_exp: 'paper', "paper.status != 'working'" %}
+{% assign publication_years = visible_publications | group_by: 'year' | sort: 'name' | reverse %}
+<div class="publication-list">{% for year in publication_years %}{% for paper in year.items %}{% include paper.html paper=paper %}{% endfor %}{% endfor %}</div>
+{% assign talks = site.data.talks | sort: 'date' | reverse %}
+<section class="talks-section" id="talks" aria-labelledby="talks-title">
+  <div class="section-heading"><h2 id="talks-title">Talks</h2></div>
+  <ul class="row-list">{% for talk in talks %}{% assign tpaper = site.data.publications | where: 'id', talk.paper_id | first %}
+    <li class="talk-row" id="talk-{{ talk.paper_id }}"><span class="row-date"><time datetime="{{ talk.date }}">{{ talk.date_en }}</time></span><div><strong>{{ talk.title | default: tpaper.title }}</strong><span class="row-sub">{{ talk.venue }} · {{ talk.location_en }}{% if talk.session_en %} · {{ talk.session_en }}{% endif %}{% if tpaper and tpaper.status != 'working' %} · <a href="#{{ tpaper.id }}">Paper</a>{% endif %}</span></div></li>{% endfor %}
+  </ul>
+</section>
