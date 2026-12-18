@@ -674,3 +674,12 @@ body { font-size: 16px; line-height: 1.65; }
 .home-part .line-project-meta { text-align: left; white-space: normal; }
 .home-part .talks-section { margin-top: 28px; }
 @media (max-width: 640px) { .home-part .publication-list .paper { grid-template-columns: 1fr; } .home-part-head h2 { font-size: 24px; } }
+
+/* Academic service: one venue per bullet; journals in two columns, conferences inline */
+.svc { display: grid; gap: 16px; }
+.svc-group h3 { margin: 0 0 6px; font-size: var(--fs-second); font-weight: 700; }
+.svc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; }
+.svc-list li { position: relative; padding-left: 16px; font-size: var(--fs-second); line-height: 1.5; }
+.svc-list li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.svc-inline { display: flex; flex-wrap: wrap; gap: 4px 30px; }
+@media (max-width: 640px) { .svc-list { grid-template-columns: 1fr; } .svc-inline { display: flex; } }

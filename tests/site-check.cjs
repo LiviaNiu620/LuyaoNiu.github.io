@@ -181,6 +181,8 @@ fs.mkdirSync(output, { recursive: true });
   assert((await page.locator("#academic-service").innerText()).includes("Information Forensics and Security"));
   assert((await page.locator("#academic-service").innerText()).includes("American Control Conference"));
   assert((await page.locator("#academic-service").innerText()).includes("IEEE Access"));
+  assert((await page.locator("#academic-service").innerText()).includes("Transportation Research Part C"));
+  assert.equal(await page.locator("#academic-service .svc-list li").count(), 13);
   assert((await page.locator("#programs").innerText()).includes("2022 – 2023"));
   assert.equal(await page.locator("#skills").count(), 0);
   assert.equal(await page.locator("#qianmo").count(), 0);

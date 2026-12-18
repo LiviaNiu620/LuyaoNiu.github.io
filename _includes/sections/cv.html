@@ -20,7 +20,9 @@
 
 <section class="cv-block" id="academic-service" aria-labelledby="service-title">
   <h2 id="service-title">Academic service</h2>
-  <dl class="service-inline">{% for group in cv.service %}<div><dt>{{ group.role_en }}</dt><dd>{% for venue in group.venues %}{{ venue }}{% unless forloop.last %}<span class="sep">; </span>{% endunless %}{% endfor %}</dd></div>{% endfor %}</dl>
+  <div class="svc">{% for group in cv.service %}
+    <div class="svc-group"><h3>{{ group.role_en }}</h3><ul class="svc-list{% if group.inline %} svc-inline{% endif %}">{% for venue in group.venues %}<li>{{ venue }}</li>{% endfor %}</ul></div>{% endfor %}
+  </div>
 </section>
 
 <section class="cv-block" id="awards-service" aria-labelledby="awards-title">
