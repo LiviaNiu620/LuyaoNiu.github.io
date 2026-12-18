@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Luyao Niu"
-description              : "Luyao Niu — PhD student at USC since August 2026. Research on collective intelligence: foundation-model agents, multi-agent learning and coordination, and the optimization and control of autonomous fleets."
+description              : "Luyao Niu is a PhD student at the University of Southern California (USC) working on multi-agent systems and intelligent transportation: foundation-model agents, multi-agent learning and coordination, and autonomous fleets."
 repository               : "LiviaNiu620/LuyaoNiu.github.io"
 url                      : "https://livianiu620.github.io"
 baseurl                  : "/LuyaoNiu.github.io"
