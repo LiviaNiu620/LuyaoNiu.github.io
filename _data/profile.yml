@@ -136,8 +136,8 @@
   "news": [
     {
       "date": "2026.12",
-      "en": "Our paper on <strong>cross-region AV coordination under limited communication</strong> has been accepted at <strong>AAMAS 2027</strong> (15.5% acceptance rate)!",
-      "zh": "关于有限通信下跨区域自动驾驶车辆协调的论文被 AAMAS 2027 录用（录用率 15.5%）。",
+      "en": "Our paper on <strong>cross-region AV coordination under limited communication</strong> has been accepted at <strong>AAMAS 2027</strong> as an <strong>oral</strong> presentation!",
+      "zh": "关于有限通信下跨区域自动驾驶车辆协调的论文被 AAMAS 2027 录用为口头报告（Oral）。",
       "url": "/publications/#beyond-road-neighbors"
     },
     {
