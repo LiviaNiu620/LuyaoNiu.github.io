@@ -7,9 +7,12 @@
     "kind": "journal",
     "status": "accepted",
     "venue": "Transactions in GIS",
+    "url": "https://doi.org/10.1111/tgis.70501",
+    "resource": "DOI",
+    "doi": "10.1111/tgis.70501",
     "note_en": "* Equal contribution.",
     "note_zh": "* 共同第一作者。",
-    "citation": "Niu, L.; Wang, Y.; He, S.; Guo, W.; Niu, C.; Zhang, W. (2026). Leveraging Large Language Models to Measure Cross-Border Spatial Identity from Multilingual Social Media Data. Transactions in GIS (accepted)."
+    "citation": "Niu, L.; Wang, Y.; He, S.; Guo, W.; Niu, C.; Zhang, W. (2026). Leveraging Large Language Models to Measure Cross-Border Spatial Identity from Multilingual Social Media Data. Transactions in GIS. https://doi.org/10.1111/tgis.70501"
   },
   {
     "id": "geosplit",
