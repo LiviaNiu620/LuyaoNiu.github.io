@@ -142,7 +142,7 @@ fs.mkdirSync(output, { recursive: true });
   await page.goto(base + "publications/");
   assert.equal(
     await page.locator(".publication-list .paper:visible").count(),
-    10,
+    11,
   );
   assert.equal(await page.locator('.publication-list .paper-thumb img').count(), 9);
   assert.equal(await page.locator('.publication-tools, #publication-search, #results-count').count(), 0);
@@ -213,14 +213,14 @@ fs.mkdirSync(output, { recursive: true });
   await page.goto(base);
   assert.equal(await page.locator('.profile-interests li').count(), 3);
   assert.equal(await page.locator('#places').count(), 0);
-  assert.equal(await page.locator('.home-main .publication-list .paper').count(), 10);
+  assert.equal(await page.locator('.home-main .publication-list .paper').count(), 11);
   assert.equal(await page.locator('.home-main .research-line').count(), 3);
   assert.equal(await page.locator('.home-main #academic-service, .home-main #cv, .home-main #education').count(), 0);
   assert.equal(await page.locator('.home-main #spatial-identity').count(), 1);
   const duplicateIds = await page.evaluate(() => { const seen = new Set(); const dup = []; document.querySelectorAll('[id]').forEach((el) => { if (seen.has(el.id)) dup.push(el.id); seen.add(el.id); }); return dup; });
   assert.deepEqual(duplicateIds, []);
   assert((await page.locator('.news-list li').first().innerText()).includes('2026.12'));
-  assert((await page.locator('.news-list li').first().innerText()).includes('Transactions in GIS'));
+  assert((await page.locator('.news-list li').first().innerText()).includes('AAMAS 2027'));
   assert((await page.locator('.news-list li').nth(1).innerText()).includes('INFORMS'));
   // The CV download is hidden while the CV is being updated (see _config.yml author.cv).
   assert.equal(await page.locator('a[href$="CV.pdf"]').count(), 0, 'CV download link should be hidden');
@@ -279,7 +279,7 @@ fs.mkdirSync(output, { recursive: true });
   assert(await staticPage.locator("#main-nav").isVisible());
   assert.equal(
     await staticPage.locator(".publication-list .paper:visible").count(),
-    10,
+    11,
   );
   assert.equal(
     await staticPage.locator(".publication-tools").isVisible(),

@@ -1,5 +1,17 @@
 [
   {
+    "id": "beyond-road-neighbors",
+    "title": "Beyond Road Neighbors: Preserving Cross-Region AV Coordination under Limited Communication",
+    "authors": "Niu, L.; Li, R.",
+    "year": 2027,
+    "kind": "conference",
+    "status": "accepted",
+    "venue": "AAMAS 2027",
+    "details_en": "Proceedings track · 15.5% acceptance rate",
+    "details_zh": "正式论文集 · 录用率 15.5%",
+    "citation": "Niu, L.; Li, R. (2027). Beyond Road Neighbors: Preserving Cross-Region AV Coordination under Limited Communication. In Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027) (accepted)."
+  },
+  {
     "id": "spatial-identity",
     "title": "Leveraging Large Language Models to Measure Cross-Border Spatial Identity from Multilingual Social Media Data",
     "authors": "Niu, L.*; Wang, Y.*; He, S.; Guo, W.; Niu, C.; Zhang, W.",

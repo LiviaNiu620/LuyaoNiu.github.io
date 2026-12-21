@@ -70,7 +70,8 @@
         {
           "title": "Keeping AV fleets coordinated across regions under limited communication",
           "desc": "How vehicles in different parts of a road network can stay coordinated when each can only talk to a few others, beyond its immediate road neighbors.",
-          "meta": "Submitted to AAMAS 2027"
+          "meta": "AAMAS 2027 (accepted)",
+          "url": "/publications/#beyond-road-neighbors"
         },
         {
           "title": "Dynamic AGV scheduling in unmanned warehouses",
@@ -133,6 +134,12 @@
     }
   ],
   "news": [
+    {
+      "date": "2026.12",
+      "en": "Our paper on <strong>cross-region AV coordination under limited communication</strong> has been accepted at <strong>AAMAS 2027</strong> (15.5% acceptance rate)!",
+      "zh": "关于有限通信下跨区域自动驾驶车辆协调的论文被 AAMAS 2027 录用（录用率 15.5%）。",
+      "url": "/publications/#beyond-road-neighbors"
+    },
     {
       "date": "2026.12",
       "en": "Happy to share that our paper on <strong>measuring cross-border spatial identity with LLMs</strong> has been accepted at <strong>Transactions in GIS</strong>!",
