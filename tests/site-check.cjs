@@ -144,7 +144,7 @@ fs.mkdirSync(output, { recursive: true });
     await page.locator(".publication-list .paper:visible").count(),
     11,
   );
-  assert.equal(await page.locator('.publication-list .paper-thumb img').count(), 9);
+  assert.equal(await page.locator('.publication-list .paper-thumb img').count(), 10);
   assert.equal(await page.locator('.publication-tools, #publication-search, #results-count').count(), 0);
   assert.equal(await page.locator('.page-description').count(), 0);
   const publicationYears = await page
