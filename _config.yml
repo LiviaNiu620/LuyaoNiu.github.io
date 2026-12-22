@@ -95,7 +95,6 @@ exclude:
   - assets/images/papers/braess-recovery.webp
   - assets/images/papers/robotaxi-competition.webp
   - assets/images/papers/st-proc.webp
-  - assets/images/papers/spatial-identity.webp
   - assets/images/papers/ev-adoption.webp
   - assets/images/papers/msdloss.webp
   - docs
