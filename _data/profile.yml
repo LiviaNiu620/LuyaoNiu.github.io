@@ -34,21 +34,21 @@
           "url": "/publications/#talk-critical-roads",
           "id": "wildfire-coordination"
         },
-        {
-          "title": "Coordinating AV fleets to undo Braess's paradox",
-          "desc": "How much fleet organization and market penetration coordinated AVs need to remove the extra congestion that selfish routing creates.",
-          "meta": "Submitted to ACC 2027"
-        },
-        {
-          "title": "Operational competition among robotaxi operators under congestion",
-          "desc": "How competing robotaxi operators run their fleets when they share congested roads and face different operating constraints.",
-          "meta": "Submitted to ACC 2027"
-        },
-        {
-          "title": "How uneven information shapes competing AV fleets",
-          "desc": "When fleets see different parts of the road network, how their competition plays out, and where public sensing should be placed.",
-          "meta": "In progress"
-        },
+        # {
+        #   "title": "Coordinating AV fleets to undo Braess's paradox",
+        #   "desc": "How much fleet organization and market penetration coordinated AVs need to remove the extra congestion that selfish routing creates.",
+        #   "meta": "Submitted to ACC 2027"
+        # },
+        # {
+        #   "title": "Operational competition among robotaxi operators under congestion",
+        #   "desc": "How competing robotaxi operators run their fleets when they share congested roads and face different operating constraints.",
+        #   "meta": "Submitted to ACC 2027"
+        # },
+        # {
+        #   "title": "How uneven information shapes competing AV fleets",
+        #   "desc": "When fleets see different parts of the road network, how their competition plays out, and where public sensing should be placed.",
+        #   "meta": "In progress"
+        # },
         {
           "title": "Joint design of public transit and shared AV services for tourist cities",
           "desc": "Designing transit and shared autonomous-vehicle service together so a tourist city can serve irregular visitor trips.",
@@ -70,13 +70,13 @@
         {
           "title": "Keeping AV fleets coordinated across regions under limited communication",
           "desc": "How vehicles in different parts of a road network can stay coordinated when each can only talk to a few others, beyond its immediate road neighbors.",
-          "meta": "AAMAS 2027 (accepted)",
+          "meta": "AAMAS 2027 (accepted for Proceedings & Oral)",
           "url": "/publications/#beyond-road-neighbors"
         },
         {
           "title": "Dynamic AGV scheduling in unmanned warehouses",
           "desc": "How to dispatch a fleet of warehouse robots so that orders finish as early as possible, picking stations share the work evenly, and robots never jam or deadlock one another.",
-          "meta": "MathorCup 2022 · National Second Prize",
+          "meta": "MathorCup Model Competition 2022 · National Second Prize",
           "id": "other-projects"
         }
       ],
@@ -98,12 +98,12 @@
           "url": "/publications/#event-causnet",
           "id": "event-causnet"
         },
-        {
-          "title": "Measuring cross-border spatial identity with LLMs",
-          "desc": "Using large language models to read how people on both sides of the Shenzhen–Hong Kong border feel about, picture and belong to places, from millions of multilingual social media posts.",
-          "meta": "Transactions in GIS (accepted)",
-          "url": "/publications/#spatial-identity"
-        },
+        # {
+        #   "title": "Measuring cross-border spatial identity with LLMs",
+        #   "desc": "Using large language models to read how people on both sides of the Shenzhen–Hong Kong border feel about, picture and belong to places, from millions of multilingual social media posts.",
+        #   "meta": "Transactions in GIS (accepted)",
+        #   "url": "/publications/#spatial-identity"
+        # },
         {
           "title": "AskNearby: an LLM app for neighborhood information and place recommendations",
           "desc": "Answering neighborhood questions and recommending places that fit each person's own cognitive map of the city.",
@@ -111,18 +111,18 @@
           "url": "/publications/#asknearby",
           "id": "asknearby"
         },
-        {
-          "title": "PlanGPT: a language model for urban planning",
-          "desc": "General-purpose LLMs lack planning expertise; PlanGPT gives planners a domain-tailored model with efficient retrieval over planning documents.",
-          "meta": "arXiv",
-          "url": "/publications/#plangpt"
-        },
-        {
-          "title": "GeoSplit: recognizing travel modes across users with selective map acquisition",
-          "desc": "Deciding which map data to fetch on the device and which on the server, so travel-mode recognition stays accurate for new users at lower cost.",
-          "meta": "arXiv",
-          "url": "/publications/#geosplit"
-        },
+        # {
+        #   "title": "PlanGPT: a language model for urban planning",
+        #   "desc": "General-purpose LLMs lack planning expertise; PlanGPT gives planners a domain-tailored model with efficient retrieval over planning documents.",
+        #   "meta": "arXiv",
+        #   "url": "/publications/#plangpt"
+        # },
+        # {
+        #   "title": "GeoSplit: recognizing travel modes across users with selective map acquisition",
+        #   "desc": "Deciding which map data to fetch on the device and which on the server, so travel-mode recognition stays accurate for new users at lower cost.",
+        #   "meta": "arXiv",
+        #   "url": "/publications/#geosplit"
+        # },
         {
           "title": "Understanding the meaning of trips from multimodal trajectories",
           "desc": "Inferring why and how people travel from trajectory data, by distilling LLM knowledge into neuro-symbolic abductive reasoning.",
@@ -135,50 +135,50 @@
   ],
   "news": [
     {
-      "date": "2026.12",
-      "en": "Excited to share that our paper on <strong>cross-region AV coordination under limited communication</strong> has been accepted at <strong>AAMAS 2027</strong> as an <strong>oral</strong> presentation! See you in Hanoi, Vietnam!",
+      "date": "2026.12.21",
+      "en": "Excited to share that our paper on <strong>cross-region AV coordination under limited communication</strong> has been accepted by <strong>AAMAS 2027</strong> as an <strong>oral</strong> presentation! See you in Hanoi!",
       "zh": "关于有限通信下跨区域自动驾驶车辆协调的论文被 AAMAS 2027 录用为口头报告（Oral）。越南河内见！",
       "url": "/publications/#beyond-road-neighbors"
     },
     {
-      "date": "2026.12",
-      "en": "Happy to share that our paper on <strong>measuring cross-border spatial identity with LLMs</strong> has been accepted at <strong>Transactions in GIS</strong>!",
+      "date": "2026.12.19",
+      "en": "Happy to share that our paper on <strong>measuring complex spatial sentiments with LLMs</strong> has been accepted by <strong>Transactions in GIS</strong>!",
       "zh": "利用大语言模型测度跨境空间认同的论文被 Transactions in GIS 接收。",
       "url": "/publications/#spatial-identity"
     },
     {
-      "date": "2026.11",
-      "en": "Talk at <strong>INFORMS 2026</strong>: selective coordination of AV fleets to protect critical roads in wildfires.",
+      "date": "2026.11.4",
+      "en": "Talk at <strong>INFORMS 2026</strong>: selective coordination of AV fleets to protect critical roads in wildfires. Hi, San Francisco!",
       "zh": "在旧金山 INFORMS 2026 年会上报告了自动驾驶车队选择性协调、在山火中保护关键道路的研究。",
       "url": "/publications/#talk-critical-roads"
     },
     {
-      "date": "2026.08",
-      "en": "Started my <strong>PhD at USC</strong> in the <strong><a href=\"https://ruolinli.me/\">SIAS Lab</a></strong>, advised by Prof. <a href=\"https://viterbi.usc.edu/directory/faculty/Li/Ruolin\">Ruolin Li</a>.",
+      "date": "2026.08.24",
+      "en": "Glad to start my journey as a <strong>PhD student at USC</strong> in the <strong><a href=\"https://ruolinli.me/\">SIAS Lab</a></strong>, advised by Prof. <a href=\"https://viterbi.usc.edu/directory/faculty/Li/Ruolin\">Ruolin Li</a>. Good adventure awaits!",
       "zh": "来到洛杉矶，开启 USC 博士旅程，加入 <a href=\"https://ruolinli.me/\">SIAS Lab</a>，师从 <a href=\"https://viterbi.usc.edu/directory/faculty/Li/Ruolin\">Ruolin Li</a> 教授。新的冒险，正在前方！",
       "url": "/cv/#education"
     },
     {
-      "date": "2026.05",
-      "en": "Joined <strong>rednote</strong> as an <strong>Agent R&D Intern</strong>.",
+      "date": "2026.05.20",
+      "en": "Glad to announce that I have joined <strong>rednote</strong> as an <strong>Agent R&D Intern</strong>.",
       "zh": "加入小红书上海数据分析部，担任 Agentic AI Engineering 实习生。",
       "url": "/cv/#xiaohongshu"
     },
     {
-      "date": "2025.12",
-      "en": "<strong>MF-AttnBiLSTM</strong> published at <strong>IEEE GLOBECOM 2025</strong>.",
+      "date": "2025.12.5",
+      "en": "Our paper <strong>MF-AttnBiLSTM</strong> has been presented at <strong>IEEE GLOBECOM 2025</strong>.",
       "zh": "MF-AttnBiLSTM 发表于 2025 IEEE Global Communications Conference 论文集。",
       "url": "/publications/#mf-attnbilstm"
     },
     {
-      "date": "2025.11",
-      "en": "<strong>AskNearby</strong> presented at <strong>ACM SIGSPATIAL GeoAI ’25</strong>.",
+      "date": "2025.11.1",
+      "en": "Our paper <strong>AskNearby</strong> has been presented at <strong>ACM SIGSPATIAL GeoAI ’25</strong>.",
       "zh": "在明尼阿波利斯 ACM SIGSPATIAL GeoAI ’25 作 AskNearby 口头报告。",
       "url": "/publications/#asknearby"
     },
     {
-      "date": "2025.08",
-      "en": "Joint transit–AV system design published in <strong>Transportation Research Part C</strong>.",
+      "date": "2025.8",
+      "en": "Our paper on <strong>Joint transit–AV system design</strong> has been published in <strong>Transportation Research Part C</strong>.",
       "zh": "共享自动驾驶车辆与公共交通联合设计研究发表于 Transportation Research Part C。",
       "url": "/publications/#sav-transit"
     }
@@ -188,7 +188,7 @@
       "short": "USC",
       "en": "University of Southern California",
       "zh": "南加州大学",
-      "degree_en": "PhD · Intelligent Transportation Systems",
+      "degree_en": "PhD · Intelligent Transportation Systems (Multi-Agent Systems Coordination & Control)",
       "degree_zh": "在读博士 · 智能交通系统",
       "date": "Aug. 2026 – Present"
     },
@@ -196,7 +196,7 @@
       "short": "PKU",
       "en": "Peking University",
       "zh": "北京大学",
-      "degree_en": "M.Sc. · Urban Planning / Smart City & Big Data",
+      "degree_en": "M.Sc. · Urban Planning (Smart City & Big Data)",
       "degree_zh": "城市规划硕士 · 智慧城市与大数据",
       "date": "2023 – 2026"
     },

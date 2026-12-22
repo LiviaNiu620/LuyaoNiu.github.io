@@ -121,28 +121,28 @@
     "resource": "IEEE Xplore",
     "citation": "Niu, L.; Wang, Z.; Liu, J.; Boukerche, A.; Sun, P. (2025). MF-AttnBiLSTM: Traffic Flow Prediction via Hybrid Signal Decomposition and Dual-Stream Temporal Attention Learning. GLOBECOM 2025 — 2025 IEEE Global Communications Conference, pp. 2952–2957. IEEE. https://ieeexplore.ieee.org/abstract/document/11432074/"
   },
-  {
-    "id": "regional-integration",
-    "title": "Evaluating the Causal Impacts on Spatial Satisfaction Sentiment of Shenzhen–Hong Kong Regional Integration Policies: An Interrupted Time Series Study Leveraging LLMs",
-    "authors": "Niu, L.; Wang, Y.; He, S.; Zhang, W.",
-    "year": 2025,
-    "kind": "conference",
-    "status": "published",
-    "venue": "EUGEO 2025",
-    "oral": true,
-    "citation": "Niu, L.; Wang, Y.; He, S.; Zhang, W. (2025). Evaluating the Causal Impacts on Spatial Satisfaction Sentiment of Shenzhen–Hong Kong Regional Integration Policies: An Interrupted Time Series Study Leveraging LLMs. EUGEO 2025."
-  },
-  {
-    "id": "transport-policy",
-    "title": "Why Public Transport Policies Work or Not? A Meta-analysis Based on the Behaviour Change Wheel",
-    "authors": "Niu, L.; Gu, J.; Liu, C.; Zhang, W.",
-    "year": 2025,
-    "kind": "conference",
-    "status": "published",
-    "venue": "AESOP 2025",
-    "oral": true,
-    "citation": "Niu, L.; Gu, J.; Liu, C.; Zhang, W. (2025). Why Public Transport Policies Work or Not? A Meta-analysis Based on the Behaviour Change Wheel. AESOP 2025."
-  },
+  # {
+  #   "id": "regional-integration",
+  #   "title": "Evaluating the Causal Impacts on Spatial Satisfaction Sentiment of Shenzhen–Hong Kong Regional Integration Policies: An Interrupted Time Series Study Leveraging LLMs",
+  #   "authors": "Niu, L.; Wang, Y.; He, S.; Zhang, W.",
+  #   "year": 2025,
+  #   "kind": "conference",
+  #   "status": "published",
+  #   "venue": "EUGEO 2025",
+  #   "oral": true,
+  #   "citation": "Niu, L.; Wang, Y.; He, S.; Zhang, W. (2025). Evaluating the Causal Impacts on Spatial Satisfaction Sentiment of Shenzhen–Hong Kong Regional Integration Policies: An Interrupted Time Series Study Leveraging LLMs. EUGEO 2025."
+  # },
+  # {
+  #   "id": "transport-policy",
+  #   "title": "Why Public Transport Policies Work or Not? A Meta-analysis Based on the Behaviour Change Wheel",
+  #   "authors": "Niu, L.; Gu, J.; Liu, C.; Zhang, W.",
+  #   "year": 2025,
+  #   "kind": "conference",
+  #   "status": "published",
+  #   "venue": "AESOP 2025",
+  #   "oral": true,
+  #   "citation": "Niu, L.; Gu, J.; Liu, C.; Zhang, W. (2025). Why Public Transport Policies Work or Not? A Meta-analysis Based on the Behaviour Change Wheel. AESOP 2025."
+  # },
   {
     "id": "plangpt",
     "title": "PlanGPT: Enhancing Urban Planning with Tailored Language Model and Efficient Retrieval",
